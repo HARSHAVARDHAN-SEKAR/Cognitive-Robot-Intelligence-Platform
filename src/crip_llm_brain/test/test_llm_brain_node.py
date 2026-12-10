@@ -20,7 +20,8 @@ import launch_testing.actions
 import pytest
 import rclpy
 from nav_msgs.msg import Odometry
-from std_msgs.msg import String
+from std_msgs.msg import String, Bool
+from rclpy.qos import QoSProfile, DurabilityPolicy, ReliabilityPolicy
 
 from crip_interfaces.srv import PlanMission
 
@@ -58,6 +59,12 @@ class TestLLMBrain(unittest.TestCase):
         self.odom_pub = self.node.create_publisher(Odometry, 'odom', 10)
         self.det_pub = self.node.create_publisher(String, 'perception/detections', 10)
         self.plan_cli = self.node.create_client(PlanMission, '/llm_brain/plan_mission')
+        # Test fixture only: this isolated launch has no real supervisor.
+        qos = QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL,
+                         reliability=ReliabilityPolicy.RELIABLE)
+        self.state_pub = self.node.create_publisher(Bool, '/safety/estop_state', qos)
+        self.state_pub.publish(Bool(data=False))
+        self._spin(1.0)
 
     def tearDown(self):
         self.node.destroy_node()
@@ -86,6 +93,13 @@ class TestLLMBrain(unittest.TestCase):
         # object 2m ahead -> map (2,0)
         self.det_pub.publish(String(data='charging_station:landmark:2.0:0.0'))
         self._spin(1.5)
+
+    def test_estop_rejects_mission(self):
+        self.state_pub.publish(Bool(data=True))
+        self._spin(1.0)
+        resp = self._call(PlanMission.Request(mission='go to the charging station'))
+        self.assertFalse(resp.accepted)
+        self.assertIn('E-stop', resp.rejection_reason)
 
     def test_known_reference_is_grounded(self):
         self._seed_charging_station()

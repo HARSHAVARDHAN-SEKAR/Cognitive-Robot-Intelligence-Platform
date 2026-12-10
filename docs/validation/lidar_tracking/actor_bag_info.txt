@@ -1,0 +1,14 @@
+
+Files:             lidar_actor_20261210_235043_0.mcap
+Bag size:          1.3 MiB
+Storage id:        mcap
+ROS Distro:        jazzy
+Duration:          52.892927483s
+Start:             Dec 10 2026 22:52:34.912296037 (1796943154.912296037)
+End:               Dec 10 2026 22:53:27.805223520 (1796943207.805223520)
+Messages:          1240
+Topic information: Topic: /ground_truth/pedestrians | Type: tf2_msgs/msg/TFMessage | Count: 408 | Serialization Format: cdr
+                   Topic: /ground_truth/robot | Type: geometry_msgs/msg/PoseStamped | Count: 408 | Serialization Format: cdr
+                   Topic: /scan | Type: sensor_msgs/msg/LaserScan | Count: 424 | Serialization Format: cdr
+Service:           0
+Service information: 

@@ -1,0 +1,43 @@
+{
+  "source": "Gazebo actor ground truth; world frame",
+  "actor_samples": 149,
+  "simulation_span_s": 14.8,
+  "forecast_origins": 29,
+  "complete_scored_origins": 23,
+  "unscored_origins": 6,
+  "horizon_s": 3.0,
+  "velocity_window_s": 0.5,
+  "forecast_step_s": 0.5,
+  "max_interpolation_gap_s": 0.25,
+  "constant_velocity": {
+    "ADE_m": 0.9372448990144927,
+    "FDE_m": 2.039732964290714,
+    "mean_error_by_horizon_m": {
+      "0.5": 0.10541277509393444,
+      "1.0": 0.31777645934685994,
+      "1.5": 0.630415458937198,
+      "2.0": 1.0253621645054214,
+      "2.5": 1.504769571912829,
+      "3.0": 2.039732964290714
+    }
+  },
+  "stationary_baseline": {
+    "ADE_m": 1.1139710317065665,
+    "FDE_m": 1.826309671712292,
+    "mean_error_by_horizon_m": {
+      "0.5": 0.33649812130971546,
+      "1.0": 0.6670780763482556,
+      "1.5": 0.9891703735514762,
+      "2.0": 1.2962312431166936,
+      "2.5": 1.5685387042009664,
+      "3.0": 1.826309671712292
+    }
+  },
+  "evaluation_available": true,
+  "limitations": [
+    "Simulator ground truth, not sensor tracking",
+    "Rendering latency not measured",
+    "Overlapping forecasts from a single scripted route are not independent trials",
+    "No command, safety or Nav2 integration"
+  ]
+}

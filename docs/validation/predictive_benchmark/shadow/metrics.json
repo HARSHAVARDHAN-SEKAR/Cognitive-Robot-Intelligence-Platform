@@ -1,0 +1,54 @@
+{
+  "mission_end_event": "mission finished: success",
+  "mission_receipt_duration_s": 40.66089236,
+  "actor_samples_in_mission": 317,
+  "robot_samples_in_mission": 317,
+  "exact_paired_samples": 317,
+  "pair_fraction_of_union": 1.0,
+  "paired_sim_span_s": 31.6,
+  "maximum_pair_gap_s": 0.1,
+  "sampled_minimum_center_separation_m": 0.17530116616911778,
+  "minimum_separation_sim_ns": 497601000000,
+  "actor_xy_at_min_m": [
+    1.716612345679013,
+    2.2
+  ],
+  "robot_xy_at_min_m": [
+    1.7220104366492077,
+    2.375218034100746
+  ],
+  "robot_sampled_path_length_m": 7.527175697192477,
+  "threshold_center_m": 0.8,
+  "samples_at_or_below_threshold": 16,
+  "prediction_horizon_s": 1.0,
+  "prediction_origins": 63,
+  "scored_origins": 61,
+  "unscored_origins": 2,
+  "warning_confusion": {
+    "TP": 5,
+    "FP": 0,
+    "FN": 0,
+    "TN": 56
+  },
+  "advance_warning_origins": 2,
+  "precision": 1.0,
+  "recall": 1.0,
+  "topic_counts": {
+    "/cmd_vel": 934,
+    "/safety/audit": 299,
+    "/ground_truth/robot": 463,
+    "/ground_truth/pedestrians": 463,
+    "/odom": 1267,
+    "/brain/explanation": 6,
+    "/cmd_vel_raw": 838
+  },
+  "limitations": [
+    "Simulator actor root to robot model origin, not body-surface clearance or contact",
+    "Exact matched ECM timestamps; actor rendering latency unknown",
+    "Mission bounded by bag receipt events; clock domains not subtracted",
+    "Constant velocity for both entities; predictions use only current and past positions; offline shadow analysis, not a live safety intervention",
+    "Observed minimum is sampled (interpolated endpoint for forecast scoring), not continuous truth",
+    "0.8 m default is an experimental center-distance threshold, not certified safety distance",
+    "Overlapping origins are not independent; one route and mission"
+  ]
+}

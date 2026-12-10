@@ -1,0 +1,9 @@
+receipt_ns,data
+1796937668310097455,received mission: 'go to the charging station'
+1796937668374715656,plan accepted (1 tasks): Mock plan: navigate to the charging station
+1796937668382921080,"[1/1] navigating to charging_station (5.20,5.20)"
+1796937668409454027,Nav2 goal accepted: 6ffdf229575443d187ebed32c9c3b1b5
+1796937676458656101,busy executing or planning a mission
+1796937721433881005,Nav2 result: CANCELED goal_id=6ffdf229575443d187ebed32c9c3b1b5 error_code=0 error_msg=''
+1796937721435768599,navigation to charging_station did not succeed; aborting remaining tasks
+1796937721436425562,mission finished: failure

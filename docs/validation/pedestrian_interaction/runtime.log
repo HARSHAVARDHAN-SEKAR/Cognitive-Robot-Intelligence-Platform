@@ -1,0 +1,489 @@
+[INFO] [launch]: All log files can be found below /root/.ros/log/2026-12-10-21-04-07-478913-vishnusekar-LOQ-15AHP10-1
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [gazebo-1]: process started with pid [25]
+[INFO] [robot_state_publisher-2]: process started with pid [26]
+[INFO] [create-3]: process started with pid [27]
+[INFO] [parameter_bridge-4]: process started with pid [28]
+[INFO] [rviz2-5]: process started with pid [29]
+[INFO] [map_server-6]: process started with pid [31]
+[INFO] [amcl-7]: process started with pid [32]
+[INFO] [lifecycle_manager-8]: process started with pid [33]
+[INFO] [controller_server-9]: process started with pid [34]
+[INFO] [smoother_server-10]: process started with pid [35]
+[INFO] [planner_server-11]: process started with pid [36]
+[INFO] [behavior_server-12]: process started with pid [37]
+[INFO] [bt_navigator-13]: process started with pid [38]
+[INFO] [waypoint_follower-14]: process started with pid [39]
+[INFO] [velocity_smoother-15]: process started with pid [40]
+[INFO] [lifecycle_manager-16]: process started with pid [41]
+[INFO] [safety_supervisor-17]: process started with pid [42]
+[INFO] [obstacle_monitor-18]: process started with pid [43]
+[INFO] [world_model-19]: process started with pid [44]
+[INFO] [llm_brain-20]: process started with pid [47]
+[INFO] [vlm-21]: process started with pid [48]
+[INFO] [prediction-22]: process started with pid [49]
+[INFO] [memory-23]: process started with pid [50]
+[INFO] [experience_logger-24]: process started with pid [51]
+[INFO] [learning_trainer-25]: process started with pid [56]
+[INFO] [dashboard-26]: process started with pid [63]
+[INFO] [explain-27]: process started with pid [70]
+[INFO] [fleet-28]: process started with pid [72]
+[robot_state_publisher-2] [INFO] [1796936647.926259440] [robot_state_publisher]: Robot initialized
+[controller_server-9] [INFO] [1796936647.947697185] [controller_server]: 
+[controller_server-9] 	controller_server lifecycle node launched. 
+[controller_server-9] 	Waiting on external lifecycle transitions to activate
+[controller_server-9] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[waypoint_follower-14] [INFO] [1796936647.948734130] [waypoint_follower]: 
+[waypoint_follower-14] 	waypoint_follower lifecycle node launched. 
+[waypoint_follower-14] 	Waiting on external lifecycle transitions to activate
+[waypoint_follower-14] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[waypoint_follower-14] [INFO] [1796936647.949946845] [waypoint_follower]: Creating
+[rviz2-5] QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-root'
+[controller_server-9] [INFO] [1796936647.956621025] [controller_server]: Creating controller server
+[bt_navigator-13] [INFO] [1796936647.961196478] [bt_navigator]: 
+[bt_navigator-13] 	bt_navigator lifecycle node launched. 
+[bt_navigator-13] 	Waiting on external lifecycle transitions to activate
+[bt_navigator-13] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-13] [INFO] [1796936647.970844136] [bt_navigator]: Creating
+[lifecycle_manager-16] [INFO] [1796936647.975050056] [lifecycle_manager_navigation]: Creating
+[lifecycle_manager-8] [INFO] [1796936647.976849652] [lifecycle_manager_localization]: Creating
+[lifecycle_manager-8] [INFO] [1796936647.980961145] [lifecycle_manager_localization]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[controller_server-9] [INFO] [1796936647.981137596] [local_costmap.local_costmap]: 
+[controller_server-9] 	local_costmap lifecycle node launched. 
+[controller_server-9] 	Waiting on external lifecycle transitions to activate
+[controller_server-9] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-9] [INFO] [1796936647.982375037] [local_costmap.local_costmap]: Creating Costmap
+[lifecycle_manager-16] [INFO] [1796936647.987232679] [lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[velocity_smoother-15] [INFO] [1796936647.989847094] [velocity_smoother]: 
+[velocity_smoother-15] 	velocity_smoother lifecycle node launched. 
+[velocity_smoother-15] 	Waiting on external lifecycle transitions to activate
+[velocity_smoother-15] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[create-3] [INFO] [1796936648.009940096] [ros_gz_sim]: Requesting list of world names.
+[amcl-7] [INFO] [1796936648.019126258] [amcl]: 
+[amcl-7] 	amcl lifecycle node launched. 
+[amcl-7] 	Waiting on external lifecycle transitions to activate
+[amcl-7] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[amcl-7] [INFO] [1796936648.020120413] [amcl]: Creating
+[planner_server-11] [INFO] [1796936648.024229511] [planner_server]: 
+[planner_server-11] 	planner_server lifecycle node launched. 
+[planner_server-11] 	Waiting on external lifecycle transitions to activate
+[planner_server-11] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[smoother_server-10] [INFO] [1796936648.026525849] [smoother_server]: 
+[smoother_server-10] 	smoother_server lifecycle node launched. 
+[smoother_server-10] 	Waiting on external lifecycle transitions to activate
+[smoother_server-10] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-11] [INFO] [1796936648.037828541] [planner_server]: Creating
+[smoother_server-10] [INFO] [1796936648.037903091] [smoother_server]: Creating smoother server
+[behavior_server-12] [INFO] [1796936648.057777423] [behavior_server]: 
+[behavior_server-12] 	behavior_server lifecycle node launched. 
+[behavior_server-12] 	Waiting on external lifecycle transitions to activate
+[behavior_server-12] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[map_server-6] [INFO] [1796936648.078789510] [map_server]: 
+[map_server-6] 	map_server lifecycle node launched. 
+[map_server-6] 	Waiting on external lifecycle transitions to activate
+[map_server-6] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[map_server-6] [INFO] [1796936648.079936511] [map_server]: Creating
+[planner_server-11] [INFO] [1796936648.123824621] [global_costmap.global_costmap]: 
+[planner_server-11] 	global_costmap lifecycle node launched. 
+[planner_server-11] 	Waiting on external lifecycle transitions to activate
+[planner_server-11] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-11] [INFO] [1796936648.127288639] [global_costmap.global_costmap]: Creating Costmap
+[gazebo-1] QStandardPaths: XDG_RUNTIME_DIR not set, defaulting to '/tmp/runtime-root'
+[lifecycle_manager-8] [INFO] [1796936648.232779268] [lifecycle_manager_localization]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-8] [INFO] [1796936648.233504518] [lifecycle_manager_localization]: [34m[1mConfiguring map_server[0m[0m
+[rviz2-5] [INFO] [1796936648.302756307] [rviz2]: Stereo is NOT SUPPORTED
+[rviz2-5] [INFO] [1796936648.303017487] [rviz2]: OpenGl version: 4.5 (GLSL 4.5)
+[experience_logger-24] [INFO] [1796936648.326853451] [experience_logger]: experience_logger writing to /root/.crip/experience.jsonl
+[rviz2-5] [INFO] [1796936648.351026697] [rviz2]: Stereo is NOT SUPPORTED
+[lifecycle_manager-16] [INFO] [1796936648.357787259] [lifecycle_manager_navigation]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-16] [INFO] [1796936648.357823437] [lifecycle_manager_navigation]: [34m[1mConfiguring controller_server[0m[0m
+[controller_server-9] [INFO] [1796936648.358204371] [controller_server]: Configuring controller interface
+[controller_server-9] [INFO] [1796936648.358227254] [controller_server]: getting progress checker plugins..
+[controller_server-9] [INFO] [1796936648.358381704] [controller_server]: getting goal checker plugins..
+[controller_server-9] [INFO] [1796936648.358459520] [controller_server]: Controller frequency set to 10.0000Hz
+[controller_server-9] [INFO] [1796936648.358491981] [local_costmap.local_costmap]: Configuring
+[map_server-6] [INFO] [1796936648.360510988] [map_server]: Configuring
+[map_server-6] [INFO] [1796936648.360577994] [map_io]: Loading yaml file: /crip_ws/install/crip_navigation/share/crip_navigation/maps/crip_campus.yaml
+[map_server-6] [INFO] [1796936648.360861225] [map_io]: resolution: 0.05
+[map_server-6] [INFO] [1796936648.360875722] [map_io]: origin[0]: -8
+[map_server-6] [INFO] [1796936648.360879690] [map_io]: origin[1]: -8
+[map_server-6] [INFO] [1796936648.360884910] [map_io]: origin[2]: 0
+[map_server-6] [INFO] [1796936648.360888667] [map_io]: free_thresh: 0.196
+[map_server-6] [INFO] [1796936648.360892183] [map_io]: occupied_thresh: 0.65
+[map_server-6] [INFO] [1796936648.360896992] [map_io]: mode: trinary
+[map_server-6] [INFO] [1796936648.360901992] [map_io]: negate: 0
+[map_server-6] [INFO] [1796936648.361131582] [map_io]: Loading image_file: /crip_ws/install/crip_navigation/share/crip_navigation/maps/crip_campus.pgm
+[map_server-6] [INFO] [1796936648.363349453] [map_io]: Read map /crip_ws/install/crip_navigation/share/crip_navigation/maps/crip_campus.pgm: 320 X 320 map @ 0.05 m/cell
+[obstacle_monitor-18] [INFO] [1796936648.364823288] [obstacle_monitor]: obstacle_monitor started (warn_distance=0.80m)
+[lifecycle_manager-8] [INFO] [1796936648.398063994] [lifecycle_manager_localization]: [34m[1mConfiguring amcl[0m[0m
+[amcl-7] [INFO] [1796936648.398695288] [amcl]: Configuring
+[amcl-7] [INFO] [1796936648.398772743] [amcl]: initTransforms
+[controller_server-9] [INFO] [1796936648.414734796] [local_costmap.local_costmap]: Using plugin "obstacle_layer"
+[memory-23] [INFO] [1796936648.434098060] [memory]: memory: hashing embedder (dim=256)
+[controller_server-9] [INFO] [1796936648.435643198] [local_costmap.local_costmap]: Subscribed to Topics: scan
+[amcl-7] [INFO] [1796936648.450212028] [amcl]: initPubSub
+[controller_server-9] [INFO] [1796936648.454325544] [local_costmap.local_costmap]: Initialized plugin "obstacle_layer"
+[controller_server-9] [INFO] [1796936648.454970865] [local_costmap.local_costmap]: Using plugin "inflation_layer"
+[explain-27] [INFO] [1796936648.460016720] [explain]: explain node ready
+[controller_server-9] [INFO] [1796936648.459417105] [local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[amcl-7] [INFO] [1796936648.471167057] [amcl]: Subscribed to map topic.
+[memory-23] [WARN] [1796936648.472149340] [memory]: memory: pgvector unavailable (extension "vector" is not available
+[memory-23] DETAIL:  Could not open extension control file "/usr/local/share/postgresql/extension/vector.control": No such file or directory.
+[memory-23] HINT:  The extension must first be installed on the system where PostgreSQL is running.
+[memory-23] ); using numpy store
+[memory-23] [INFO] [1796936648.472687339] [memory]: memory: numpy store (dim=256)
+[lifecycle_manager-8] [INFO] [1796936648.479986070] [lifecycle_manager_localization]: [34m[1mActivating map_server[0m[0m
+[map_server-6] [INFO] [1796936648.480240017] [map_server]: Activating
+[prediction-22] [INFO] [1796936648.485331468] [prediction]: forecaster: using constant-velocity fallback
+[map_server-6] [INFO] [1796936648.491485061] [map_server]: Creating bond (map_server) to lifecycle manager.
+[amcl-7] [INFO] [1796936648.494708769] [amcl]: Received a 320 X 320 map @ 0.050 m/pix
+[prediction-22] [INFO] [1796936648.502865530] [prediction]: prediction node ready
+[memory-23] [INFO] [1796936648.509569496] [memory]: memory node ready (embedder=hashing, dim=256, store=numpy, count=0)
+[learning_trainer-25] [INFO] [1796936648.512927625] [learning_trainer]: learning_trainer ready (interval=3600.0s, registry=/root/.crip/registry)
+[controller_server-9] [INFO] [1796936648.518687420] [controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[controller_server-9] [INFO] [1796936648.519154797] [controller_server]: Controller Server has progress_checker  progress checkers available.
+[controller_server-9] [INFO] [1796936648.519809635] [controller_server]: Created goal checker : goal_checker of type nav2_controller::SimpleGoalChecker
+[controller_server-9] [INFO] [1796936648.520028415] [controller_server]: Controller Server has goal_checker  goal checkers available.
+[controller_server-9] [INFO] [1796936648.524526654] [controller_server]: Created controller : FollowPath of type dwb_core::DWBLocalPlanner
+[controller_server-9] [INFO] [1796936648.525029256] [controller_server]: Setting transform_tolerance to 0.200000
+[safety_supervisor-17] [INFO] [1796936648.533996759] [safety_supervisor]: safety_supervisor active (gating /cmd_vel_raw -> /cmd_vel)
+[gazebo-1] [INFO] [1796936648.573847725] [crip_actor_ground_truth]: Actor ground truth ready (10 Hz simulation-time sampling)
+[fleet-28] [INFO] [1796936648.587060550] [fleet]: fleet node ready (id=robot_alpha, transport=in-memory)
+[rviz2-5] [INFO] [1796936648.592135350] [rviz2]: Stereo is NOT SUPPORTED
+[lifecycle_manager-8] [INFO] [1796936648.600576304] [lifecycle_manager_localization]: Server map_server connected with bond.
+[lifecycle_manager-8] [INFO] [1796936648.600621359] [lifecycle_manager_localization]: [34m[1mActivating amcl[0m[0m
+[amcl-7] [INFO] [1796936648.601470863] [amcl]: Activating
+[amcl-7] [INFO] [1796936648.601520926] [amcl]: initialPoseReceived
+[amcl-7] [INFO] [1796936648.601577282] [amcl]: Setting pose (0.000000): 0.000 0.000 0.000
+[amcl-7] [INFO] [1796936648.602293185] [amcl]: Creating bond (amcl) to lifecycle manager.
+[controller_server-9] [INFO] [1796936648.603065273] [controller_server]: Using critic "RotateToGoal" (dwb_critics::RotateToGoalCritic)
+[controller_server-9] [INFO] [1796936648.603370586] [controller_server]: Critic plugin initialized
+[controller_server-9] [INFO] [1796936648.603452029] [controller_server]: Using critic "Oscillation" (dwb_critics::OscillationCritic)
+[controller_server-9] [INFO] [1796936648.603616798] [controller_server]: Critic plugin initialized
+[controller_server-9] [INFO] [1796936648.603672052] [controller_server]: Using critic "BaseObstacle" (dwb_critics::BaseObstacleCritic)
+[controller_server-9] [INFO] [1796936648.603738076] [controller_server]: Critic plugin initialized
+[controller_server-9] [INFO] [1796936648.603774714] [controller_server]: Using critic "GoalAlign" (dwb_critics::GoalAlignCritic)
+[controller_server-9] [INFO] [1796936648.603924455] [controller_server]: Critic plugin initialized
+[controller_server-9] [INFO] [1796936648.603968227] [controller_server]: Using critic "PathAlign" (dwb_critics::PathAlignCritic)
+[world_model-19] [INFO] [1796936648.609504503] [world_model]: world_model: using PostgreSQL backend
+[controller_server-9] [INFO] [1796936648.609739514] [controller_server]: Critic plugin initialized
+[controller_server-9] [INFO] [1796936648.610947981] [controller_server]: Using critic "PathDist" (dwb_critics::PathDistCritic)
+[controller_server-9] [INFO] [1796936648.612257387] [controller_server]: Critic plugin initialized
+[controller_server-9] [INFO] [1796936648.613134242] [controller_server]: Using critic "GoalDist" (dwb_critics::GoalDistCritic)
+[controller_server-9] [INFO] [1796936648.613661962] [controller_server]: Critic plugin initialized
+[controller_server-9] [INFO] [1796936648.613684454] [controller_server]: Controller Server has FollowPath  controllers available.
+[world_model-19] [INFO] [1796936648.636099101] [world_model]: seeded 6 known landmarks: charging_station, shelf_a, shelf_b, inspection_table, pallet, pillar
+[world_model-19] [INFO] [1796936648.636631600] [world_model]: world_model node ready
+[llm_brain-20] [INFO] [1796936648.651792520] [llm_brain]: llm_brain: using mock (offline) backend
+[vlm-21] [INFO] [1796936648.658356664] [vlm]: vlm: using mock (offline) backend
+[gazebo-1] [1;32m[Msg] [0m[1;32mReceived world [[0m[1;32m/crip_ws/install/crip_bringup/share/crip_bringup/worlds/crip_campus.sdf[0m[1;32m] from the GUI.[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mGazebo Sim Server v[0m[1;32m8.15.0[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mLoading SDF world file[[0m[1;32m/crip_ws/install/crip_bringup/share/crip_bringup/worlds/crip_campus.sdf[0m[1;32m].[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mServing entity system service on [[0m[1;32m/[0m[1;32mentity/system/add[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mCreate[0m[1;32m service on [[0m[1;32m/world/crip_world/create_multiple[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mCreate[0m[1;32m service on [[0m[1;32m/world/crip_world/create_multiple/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mRemove[0m[1;32m service on [[0m[1;32m/world/crip_world/remove[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mRemove[0m[1;32m service on [[0m[1;32m/world/crip_world/remove/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPose[0m[1;32m service on [[0m[1;32m/world/crip_world/set_pose[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPose[0m[1;32m service on [[0m[1;32m/world/crip_world/set_pose/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPose[0m[1;32m service on [[0m[1;32m/world/crip_world/set_pose_vector[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPose[0m[1;32m service on [[0m[1;32m/world/crip_world/set_pose_vector/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mLight configuration[0m[1;32m service on [[0m[1;32m/world/crip_world/light_config[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mLight configuration[0m[1;32m service on [[0m[1;32m/world/crip_world/light_config/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPhysics[0m[1;32m service on [[0m[1;32m/world/crip_world/set_physics[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPhysics[0m[1;32m service on [[0m[1;32m/world/crip_world/set_physics/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mSphericalCoordinates[0m[1;32m service on [[0m[1;32m/world/crip_world/set_spherical_coordinates[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mSphericalCoordinates[0m[1;32m service on [[0m[1;32m/world/crip_world/set_spherical_coordinates/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mEnable collision[0m[1;32m service on [[0m[1;32m/world/crip_world/enable_collision[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mEnable collision[0m[1;32m service on [[0m[1;32m/world/crip_world/enable_collision/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mDisable collision[0m[1;32m service on [[0m[1;32m/world/crip_world/disable_collision[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mDisable collision[0m[1;32m service on [[0m[1;32m/world/crip_world/disable_collision/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mMaterial[0m[1;32m service on [[0m[1;32m/world/crip_world/visual_config[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mMaterial[0m[1;32m service on [[0m[1;32m/world/crip_world/visual_config/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mMaterial[0m[1;32m service on [[0m[1;32m/world/crip_world/wheel_slip[0m[1;32m] (async)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mMaterial[0m[1;32m service on [[0m[1;32m/world/crip_world/wheel_slip/blocking[0m[1;32m] (blocking)[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mLoaded level [[0m[1;32mdefault[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mServing world controls on [[0m[1;32m/world/crip_world[0m[1;32m/control], [[0m[1;32m/world/crip_world[0m[1;32m/control/state] and [[0m[1;32m/world/crip_world[0m[1;32m/playback/control][0m[1;32m[0m
+[lifecycle_manager-16] [INFO] [1796936648.665831696] [lifecycle_manager_navigation]: [34m[1mConfiguring smoother_server[0m[0m
+[smoother_server-10] [INFO] [1796936648.666259409] [smoother_server]: Configuring smoother server
+[vlm-21] [INFO] [1796936648.675358878] [vlm]: vlm node ready
+[smoother_server-10] [INFO] [1796936648.684837179] [smoother_server]: Created smoother : simple_smoother of type nav2_smoother::SimpleSmoother
+[smoother_server-10] [INFO] [1796936648.685146970] [smoother_server]: Smoother Server has simple_smoother  smoothers available.
+[llm_brain-20] [INFO] [1796936648.695299375] [llm_brain]: llm_brain node ready
+[lifecycle_manager-16] [INFO] [1796936648.697496737] [lifecycle_manager_navigation]: [34m[1mConfiguring planner_server[0m[0m
+[planner_server-11] [INFO] [1796936648.697784106] [planner_server]: Configuring
+[planner_server-11] [INFO] [1796936648.697815875] [global_costmap.global_costmap]: Configuring
+[planner_server-11] [INFO] [1796936648.707722639] [global_costmap.global_costmap]: Using plugin "static_layer"
+[planner_server-11] [INFO] [1796936648.711060591] [global_costmap.global_costmap]: Subscribing to the map topic (/map) with transient local durability
+[planner_server-11] [INFO] [1796936648.713280395] [global_costmap.global_costmap]: Initialized plugin "static_layer"
+[planner_server-11] [INFO] [1796936648.713312746] [global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[planner_server-11] [INFO] [1796936648.713767639] [global_costmap.global_costmap]: Subscribed to Topics: scan
+[planner_server-11] [INFO] [1796936648.717160393] [global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[planner_server-11] [INFO] [1796936648.717191702] [global_costmap.global_costmap]: Using plugin "inflation_layer"
+[planner_server-11] [INFO] [1796936648.717679417] [global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[lifecycle_manager-8] [INFO] [1796936648.730460343] [lifecycle_manager_localization]: Server amcl connected with bond.
+[lifecycle_manager-8] [INFO] [1796936648.730511619] [lifecycle_manager_localization]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-8] [INFO] [1796936648.730519654] [lifecycle_manager_localization]: [34m[1mCreating bond timer...[0m[0m
+[planner_server-11] [INFO] [1796936648.741547461] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 320 X 320 at 0.050000 m/pix
+[planner_server-11] [INFO] [1796936648.741989590] [planner_server]: Created global planner plugin GridBased of type nav2_navfn_planner::NavfnPlanner
+[planner_server-11] [INFO] [1796936648.742011431] [planner_server]: Configuring plugin GridBased of type NavfnPlanner
+[planner_server-11] [INFO] [1796936648.742467296] [planner_server]: Planner Server has GridBased  planners available.
+[lifecycle_manager-16] [INFO] [1796936648.756900351] [lifecycle_manager_navigation]: [34m[1mConfiguring behavior_server[0m[0m
+[behavior_server-12] [INFO] [1796936648.757136244] [behavior_server]: Configuring
+[behavior_server-12] [INFO] [1796936648.761768042] [behavior_server]: Creating behavior plugin spin of type nav2_behaviors::Spin
+[behavior_server-12] [INFO] [1796936648.762709939] [behavior_server]: Creating behavior plugin backup of type nav2_behaviors::BackUp
+[behavior_server-12] [INFO] [1796936648.763587385] [behavior_server]: Creating behavior plugin drive_on_heading of type nav2_behaviors::DriveOnHeading
+[behavior_server-12] [INFO] [1796936648.764453380] [behavior_server]: Creating behavior plugin wait of type nav2_behaviors::Wait
+[behavior_server-12] [INFO] [1796936648.772364540] [behavior_server]: Configuring spin
+[behavior_server-12] [INFO] [1796936648.782482931] [behavior_server]: Configuring backup
+[behavior_server-12] [INFO] [1796936648.787625949] [behavior_server]: Configuring drive_on_heading
+[behavior_server-12] [INFO] [1796936648.793680827] [behavior_server]: Configuring wait
+[lifecycle_manager-16] [INFO] [1796936648.799085235] [lifecycle_manager_navigation]: [34m[1mConfiguring velocity_smoother[0m[0m
+[velocity_smoother-15] [INFO] [1796936648.799314896] [velocity_smoother]: Configuring velocity smoother
+[lifecycle_manager-16] [INFO] [1796936648.803159608] [lifecycle_manager_navigation]: [34m[1mConfiguring bt_navigator[0m[0m
+[bt_navigator-13] [INFO] [1796936648.803372889] [bt_navigator]: Configuring
+[bt_navigator-13] [INFO] [1796936648.810390182] [bt_navigator]: Creating navigator id navigate_to_pose of type nav2_bt_navigator::NavigateToPoseNavigator
+[bt_navigator-13] [WARN] [1796936648.814538284] [bt_navigator]: Error_code parameters were not set. Using default values of: follow_path_error_code compute_path_error_code
+[bt_navigator-13] Make sure these match your BT and there are not other sources of error codes youreported to your application
+[create-3] [INFO] [1796936648.868426612] [ros_gz_sim]: Waiting messages on topic [robot_description].
+[bt_navigator-13] [INFO] [1796936648.874630520] [bt_navigator]: Creating navigator id navigate_through_poses of type nav2_bt_navigator::NavigateThroughPosesNavigator
+[create-3] [INFO] [1796936648.880419179] [ros_gz_sim]: Entity creation successful.
+[lifecycle_manager-16] [INFO] [1796936648.899289508] [lifecycle_manager_navigation]: [34m[1mConfiguring waypoint_follower[0m[0m
+[waypoint_follower-14] [INFO] [1796936648.899496596] [waypoint_follower]: Configuring
+[waypoint_follower-14] [INFO] [1796936648.922581601] [waypoint_follower]: Created waypoint_task_executor : wait_at_waypoint of type nav2_waypoint_follower::WaitAtWaypoint
+[waypoint_follower-14] [INFO] [1796936648.922822493] [waypoint_follower]: Waypoint pause duration is set to zero, disabling task executor plugin.
+[lifecycle_manager-16] [INFO] [1796936648.923201203] [lifecycle_manager_navigation]: [34m[1mActivating controller_server[0m[0m
+[controller_server-9] [INFO] [1796936648.923331588] [controller_server]: Activating
+[controller_server-9] [INFO] [1796936648.923360071] [local_costmap.local_costmap]: Activating
+[controller_server-9] [INFO] [1796936648.923367786] [local_costmap.local_costmap]: Checking transform
+[controller_server-9] [INFO] [1796936648.923401379] [local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[dashboard-26] [INFO] [1796936648.929493778] [dashboard]: dashboard node ready (http://0.0.0.0:8088)
+[INFO] [create-3]: process has finished cleanly [pid 27]
+[parameter_bridge-4] [INFO] [1796936649.069286704] [ros_gz_bridge]: Creating ROS->GZ Bridge: [cmd_vel (geometry_msgs/msg/Twist) -> cmd_vel (gz.msgs.Twist)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1796936649.072152830] [ros_gz_bridge]: Creating GZ->ROS Bridge: [odom (gz.msgs.Odometry) -> odom (nav_msgs/msg/Odometry)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1796936649.074457614] [ros_gz_bridge]: Creating GZ->ROS Bridge: [joint_states (gz.msgs.Model) -> joint_states (sensor_msgs/msg/JointState)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1796936649.076561230] [ros_gz_bridge]: Creating GZ->ROS Bridge: [scan (gz.msgs.LaserScan) -> scan (sensor_msgs/msg/LaserScan)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1796936649.077799092] [ros_gz_bridge]: Creating GZ->ROS Bridge: [camera/image_raw (gz.msgs.Image) -> camera/image_raw (sensor_msgs/msg/Image)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1796936649.078928371] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/clock (gz.msgs.Clock) -> /clock (rosgraph_msgs/msg/Clock)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1796936649.080279185] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/tf (gz.msgs.Pose_V) -> /tf (tf2_msgs/msg/TFMessage)] (Lazy 0)
+[parameter_bridge-4] [INFO] [1796936649.082664800] [ros_gz_bridge]: Creating GZ->ROS Bridge: [/world/crip_world/dynamic_pose/info (gz.msgs.Pose_V) -> /dynamic_pose/info (tf2_msgs/msg/TFMessage)] (Lazy 0)
+[gazebo-1] [1;32m[Msg] [0m[1;32mServing GUI information on [[0m[1;32m/world/crip_world[0m[1;32m/[0m[1;32mgui/info[0m[1;3[1;32m[Msg] [0m[1;32mGazebo Sim GUI    v[0m[1;32m8.15.0[0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoading config [[0m[1;32m/root/.gz/sim/8/gui.config[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mAdded plugin [[0m[1;32m3D View[0m[1;32m] to main window[0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoaded plugin [[0m[1;32mMinimalScene[0m[1;32m] from path [[0m[1;32m/opt/ros/jazzy/opt/gz_gui_vendor/lib/gz-gui-8/plugins/libMinimalScene.so[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mCurrently tracking topic on [[0m[1;32m/gui/currently_tracked[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mAdded plugin [[0m[1;32mEntity Context Menu[0m[1;32m] to main window[0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoaded plugin [[0m[1;32mEntityContextMenuPlugin[0m[1;32m] from path [[0m[1;32m/opt/ros/jazzy/opt/gz_sim_vendor/lib/gz-sim-8/plugins/gui/libEntityContextMenuPlugin.so[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mAdded plugin [[0m[1;32mScene Manager[0m[1;32m] to main window[0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoaded plugin [[0m[1;32mGzSceneManager[0m[1;32m] from path [[0m[1;32m/opt/ros/jazzy/opt/gz_sim_vendor/lib/gz-sim-8/plugins/gui/libGzSceneManager.so[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mCamera view controller topic advertised on [[0m[1;32m/gui/camera/view_control[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mCamera reference visual topic advertised on [[0m[1;32m/gui/camera/view_control/reference_visual[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mCamera view control sensitivity advertised on [[0m[1;32m/gui/camera/view_control/sensitivity[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mAdded plugin [[0m[1;32mInteractive view control[0m[1;32m] to main window[0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoaded plugin [[0m[1;32mInteractiveViewControl[0m[1;32m] from path [[0m[1;32m/opt/ros/jazzy/opt/gz_gui_vendor/lib/gz-gui-8/plugins/libInteractiveViewControl.so[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mAdded plugin [[0m[1;32mCamera tracking[0m[1;32m] to main window[0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoaded plugin [[0m[1;32mCameraTracking[0m[1;32m] from path [[0m[1;32m/opt/ros/jazzy/opt/gz_gui_vendor/lib/gz-gui-8/plugins/libCameraTracking.so[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mListening to stats on [[0m[1;32m/world/crip_world/stats[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mAdded plugin [[0m[1;32mMarker Manager[0m[1;32m] to main window[0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoaded plugin [[0m[1;32mMarkerManager[0m[1;32m] from path [[0m[1;32m/opt/ros/jazzy/opt/gz_gui_vendor/lib/gz-gui-8/plugins/libMarkerManager.so[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mAdded plugin [[0m[1;32mSelect entities[0m[1;32m] to main window[0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoaded plugin [[0m[1;32mSelectEntities[0m[1;32m] from path [[0m[1;32m/opt/ros/jazzy/opt/gz_sim_vendor/lib/gz-sim-8/plugins/gui/libSelectEntities.so[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mAdded plugin [[0m[1;32mSpawn[0m[1;32m] to main window[0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoaded plugin [[0m[1;32mSpawn[0m[1;32m] from path [[0m[1;32m/opt/ros/jazzy/opt/gz_sim_vendor/lib/gz-sim-8/plugins/gui/libSpawn.so[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mView as transparent service on [[0m[1;32m/gui/view/transparent[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mView as wireframes service on [[0m[1;32m/gui/view/wireframes[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mView center of mass service on [[0m[1;32m/gui/view/com[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mView inertia service on [[0m[1;32m/gui/view/inertia[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mView collisions service on [[0m[1;32m/gui/view/collisions[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mView joints service on [[0m[1;32m/gui/view/joints[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mView frames service on [[0m[1;32m/gui/view/frames[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mAdded plugin [[0m[1;32mVisualization capabilities[0m[1;32m] to main window[0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoaded plugin [[0m[1;32mVisualizationCapabilities[0m[1;32m] from path [[0m[1;32m/opt/ros/jazzy/opt/gz_sim_vendor/lib/gz-sim-8/plugins/gui/libVisualizationCapabilities.so[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mUsing world control service [[0m[1;32m/world/crip_world/control[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mListening to stats on [[0m[1;32m/world/crip_world/stats[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mAdded plugin [[0m[1;32mWorld control[0m[1;32m] to main window[0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoaded plugin [[0m[1;32mWorldControl[0m[1;32m] from path [[0m[1;32m/opt/ros/jazzy/opt/gz_gui_vendor/lib/gz-gui-8/plugins/libWorldControl.so[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mListening to stats on [[0m[1;32m/world/crip_world/stats[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mAdded plugin [[0m[1;32mWorld stats[0m[1;32m] to main window[0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoaded plugin [[0m[1;32mWorldStats[0m[1;32m] from path [[0m[1;32m/opt/ros/jazzy/opt/gz_gui_vendor/lib/gz-gui-8/plugins/libWorldStats.so[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mAdded plugin [[0m[1;32mShapes[0m[1;32m] to main window[0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoaded plugin [[0m[1;32mShapes[0m[1;32m] from path [[0m[1;32m/opt/ros/jazzy/opt/gz_sim_vendor/lib/gz-sim-8/plugins/gui/libShapes.so[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mAdded plugin [[0m[1;32mLights[0m[1;32m] to main window[0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoaded plugin [[0m[1;32mLights[0m[1;32m] from path [[0m[1;32m/opt/ros/jazzy/opt/gz_sim_vendor/lib/gz-sim-8/plugins/gui/libLights.so[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mAdded plugin [[0m[1;32mTransform control[0m[1;32m] to main window[0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoaded plugin [[0m[1;32mTransformControl[0m[1;32m] from path [[0m[1;32m/opt/ros/jazzy/opt/gz_sim_vendor/lib/gz-sim-8/plugins/gui/libTransformControl.so[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mScreenshot service on [[0m[1;32m/gui/screenshot[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mAdded plugin [[0m[1;32mScreenshot[0m[1;32m] to main window[0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoaded plugin [[0m[1;32mScreenshot[0m[1;32m] from path [[0m[1;32m/opt/ros/jazzy/opt/gz_gui_vendor/lib/gz-gui-8/plugins/libScreenshot.so[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mAdded plugin [[0m[1;32mCopy/Paste[0m[1;32m] to main window[0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoaded plugin [[0m[1;32mCopyPaste[0m[1;32m] from path [[0m[1;32m/opt/ros/jazzy/opt/gz_sim_vendor/lib/gz-sim-8/plugins/gui/libCopyPaste.so[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mAdded plugin [[0m[1;32mComponent inspector[0m[1;32m] to main window[0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoaded plugin [[0m[1;32mComponentInspector[0m[1;32m] from path [[0m[1;32m/opt/ros/jazzy/opt/gz_sim_vendor/lib/gz-sim-8/plugins/gui/libComponentInspector.so[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;33m[GUI] [Wrn] [Application.cc:908] [0m[1;33m[QT] file::/WorldStats/WorldStats.qml:53:3: QML RowLayout: Binding loop detected for property "x"[0m[1;33m[0m
+[controller_server-9] [INFO] [1796936649.423471246] [local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[gazebo-1] [1;33m[GUI] [Wrn] [Ogre2RenderTarget.cc:696] [0m[1;33mAnti-aliasing level of '[0m[1;33m8[0m[1;33m' [0m[1;33mis not supported; valid FSAA levels are: [0m[1;33m[ 0 4 ][0m[1;33m. Setting to 1[0m[1;33m[0m
+[controller_server-9] [INFO] [1796936649.923461825] [local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mCurrently tracking topic 2m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mWorld [[0m[1;32mcrip_world[0m[1;32m] initialized with [[0m[1;32m1ms[0m[1;32m] physics profile.[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mServing world SDF generation service on [[0m[1;32m/world/crip_world[0m[1;32m/[0m[1;32mgenerate_world_sdf[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mServing world names on [[0m[1;32m/gazebo/worlds[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mResource path add service on [[0m[1;32m/gazebo/resource_paths/add[0m[1;32m].[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mResource path get service on [[0m[1;32m/gazebo/resource_paths/get[0m[1;32m].[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mResource path resolve service on [[0m[1;32m/gazebo/resource_paths/resolve[0m[1;32m].[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mResource paths published on [[0m[1;32m/gazebo/resource_paths[0m[1;32m].[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mServer control service on [[0m[1;32m/server_control[0m[1;32m].[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mFound no publishers on /stats, adding root stats topic[0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mFound no publishers on /clock, adding root clock topic[0m[1;32m[0m
+[gazebo-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="crip_robot"]/link[@name="base_footprint"]/sensor[@name="camera"]/gz_frame_id:<urdf-string>:L0]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gazebo-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="crip_robot"]/link[@name="base_footprint"]/sensor[@name="lidar"]/gz_frame_id:<urdf-string>:L0]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gazebo-1] [1;33m[Wrn] [SdfEntityCreator.cc:933] [0m[1;33mGazebo does not support Ogre material scripts. See [0m[1;33mhttps://gazebosim.org/api/sim/8/migrationsdf.html#:~:text=Materials [0m[1;33mfor details.[0m[1;33m[0m
+[gazebo-1] [1;33m[Wrn] [SdfEntityCreator.cc:949] [0m[1;33mUsing an internal gazebo.material to parse [0m[1;33mGazebo/Blue[0m[1;33m[0m
+[gazebo-1] [1;33m[Wrn] [SdfEntityCreator.cc:933] [0m[1;33mGazebo does not support Ogre material scripts. See [0m[1;33mhttps://gazebosim.org/api/sim/8/migrationsdf.html#:~:text=Materials [0m[1;33mfor details.[0m[1;33m[0m
+[gazebo-1] [1;33m[Wrn] [SdfEntityCreator.cc:949] [0m[1;33mUsing an internal gazebo.material to parse [0m[1;33mGazebo/Green[0m[1;33m[0m
+[gazebo-1] [1;33m[Wrn] [SdfEntityCreator.cc:933] [0m[1;33mGazebo does not support Ogre material scripts. See [0m[1;33mhttps://gazebosim.org/api/sim/8/migrationsdf.html#:~:text=Materials [0m[1;33mfor details.[0m[1;33m[0m
+[gazebo-1] [1;33m[Wrn] [SdfEntityCreator.cc:949] [0m[1;33mUsing an internal gazebo.material to parse [0m[1;33mGazebo/Black[0m[1;33m[0m
+[gazebo-1] [1;33m[Wrn] [SdfEntityCreator.cc:933] [0m[1;33mGazebo does not support Ogre material scripts. See [0m[1;33mhttps://gazebosim.org/api/sim/8/migrationsdf.html#:~:text=Materials [0m[1;33mfor details.[0m[1;33m[0m
+[gazebo-1] [1;33m[Wrn] [SdfEntityCreator.cc:949] [0m[1;33mUsing an internal gazebo.material to parse [0m[1;33mGazebo/Black[0m[1;33m[0m
+[gazebo-1] [1;33m[Wrn] [SdfEntityCreator.cc:933] [0m[1;33mGazebo does not support Ogre material scripts. See [0m[1;33mhttps://gazebosim.org/api/sim/8/migrationsdf.html#:~:text=Materials [0m[1;33mfor details.[0m[1;33m[0m
+[gazebo-1] [1;33m[Wrn] [SdfEntityCreator.cc:949] [0m[1;33mUsing an internal gazebo.material to parse [0m[1;33mGazebo/Red[0m[1;33m[0m
+[gazebo-1] [1;33m[Wrn] [SdfEntityCreator.cc:933] [0m[1;33mGazebo does not support Ogre material scripts. See [0m[1;33mhttps://gazebosim.org/api/sim/8/migrationsdf.html#:~:text=Materials [0m[1;33mfor details.[0m[1;33m[0m
+[gazebo-1] [1;33m[Wrn] [SdfEntityCreator.cc:949] [0m[1;33mUsing an internal gazebo.material to parse [0m[1;33mGazebo/Black[0m[1;33m[0m
+[gazebo-1] [1;33m[Wrn] [SdfEntityCreator.cc:933] [0m[1;33mGazebo does not support Ogre material scripts. See [0m[1;33mhttps://gazebosim.org/api/sim/8/migrationsdf.html#:~:text=Materials [0m[1;33mfor details.[0m[1;33m[0m
+[gazebo-1] [1;33m[Wrn] [SdfEntityCreator.cc:949] [0m[1;33mUsing an internal gazebo.material to parse [0m[1;33mGazebo/Black[0m[1;33m[0m
+[gazebo-1] on [[0m[1;32m/gui/currently_tracked[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mAdded plugin [[0m[1;32mEntity tree[0m[1;32m] to main window[0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoaded plugin [[0m[1;32mEntityTree[0m[1;32m] from path [[0m[1;32m/opt/ros/jazzy/opt/gz_sim_vendor/lib/gz-sim-8/plugins/gui/libEntityTree.so[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mUsing server control service [[0m[1;32m/server_control[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mLoading plugin [[0m[1;32mgz-rendering-ogre2[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mMove to service on [[0m[1;32m/gui/move_to[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mFollow service on [[0m[1;32m/gui/follow[0m[1;32m] (deprecated)[0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mTracking topic on [[0m[1;32m/gui/track[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mTracking status topic on [[0m[1;32m/gui/currently_tracked[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mMove to pose service on [[0m[1;32m/gui/move_to/pose[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mCamera pose topic advertised on [[0m[1;32m/gui/camera/pose[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[GUI] [0m[1;32m[Msg] [0m[1;32mFollow offset service on [[0m[1;32m/gui/follow/offset[0m[1;32m] (deprecated)[0m[1;32m[0m
+[gazebo-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="crip_robot"]/link[@name="base_footprint"]/sensor[@name="camera"]/gz_frame_id:<data-string>:L202]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gazebo-1] [1;33mWarning [Utils.cc:132][0m [/sdf/model[@name="crip_robot"]/link[@name="base_footprint"]/sensor[@name="lidar"]/gz_frame_id:<data-string>:L225]: XML Element[gz_frame_id], child of element[sensor], not defined in SDF. Copying[gz_frame_id] as children of [sensor].
+[gazebo-1] [1;33m[Wrn] [Ogre2Camera.cc:423] [0m[1;33mOgre2Camera::SetVisibilityMask: Mask bits [0m[1;33mc0000000[0m[1;33m are set but will be ignored as they conflict with the [0m[1;33mreserved bits used internally by the ogre2 backend.[0m[1;33m[0m
+[controller_server-9] [INFO] [1796936650.423471020] [local_costmap.local_costmap]: Timed out waiting for transform from base_footprint to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[parameter_bridge-4] [INFO] [1796936650.585834737] [ros_gz_bridge]: Passing message from ROS geometry_msgs/msg/Twist to Gazebo gz.msgs.Twist (showing msg only once per type)
+[amcl-7] [INFO] [1796936650.647368038] [amcl]: createLaserObject
+[controller_server-9] [INFO] [1796936650.923853676] [local_costmap.local_costmap]: start
+[controller_server-9] [INFO] [1796936651.127452787] [controller_server]: Creating bond (controller_server) to lifecycle manager.
+[lifecycle_manager-16] [INFO] [1796936651.240847434] [lifecycle_manager_navigation]: Server controller_server connected with bond.
+[lifecycle_manager-16] [INFO] [1796936651.240894412] [lifecycle_manager_navigation]: [34m[1mActivating smoother_server[0m[0m
+[smoother_server-10] [INFO] [1796936651.242324665] [smoother_server]: Activating
+[smoother_server-10] [INFO] [1796936651.242370611] [smoother_server]: Creating bond (smoother_server) to lifecycle manager.
+[lifecycle_manager-16] [INFO] [1796936651.354089334] [lifecycle_manager_navigation]: Server smoother_server connected with bond.
+[lifecycle_manager-16] [INFO] [1796936651.354137384] [lifecycle_manager_navigation]: [34m[1mActivating planner_server[0m[0m
+[planner_server-11] [INFO] [1796936651.354665515] [planner_server]: Activating
+[planner_server-11] [INFO] [1796936651.354699409] [global_costmap.global_costmap]: Activating
+[planner_server-11] [INFO] [1796936651.354708225] [global_costmap.global_costmap]: Checking transform
+[planner_server-11] [INFO] [1796936651.354780992] [global_costmap.global_costmap]: Timed out waiting for transform from base_footprint to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 0.646000 but the earliest data is at time 1.100000, when looking up transform from frame [base_footprint] to frame [map]
+[planner_server-11] [INFO] [1796936651.854826296] [global_costmap.global_costmap]: Timed out waiting for transform from base_footprint to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 1.054000 but the earliest data is at time 1.100000, when looking up transform from frame [base_footprint] to frame [map]
+[planner_server-11] [INFO] [1796936652.355447141] [global_costmap.global_costmap]: start
+[planner_server-11] [INFO] [1796936653.406801300] [planner_server]: Activating plugin GridBased of type NavfnPlanner
+[planner_server-11] [INFO] [1796936653.408636963] [planner_server]: Creating bond (planner_server) to lifecycle manager.
+[gazebo-1] [1;32m[Msg] [0m[1;32mDiffDrive subscribing to twist messages on [[0m[1;32mcmd_vel[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mLoading plugin [[0m[1;32mgz-rendering-ogre2[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mServing scene information on [[0m[1;32m/world/crip_world[0m[1;32m/[0m[1;32mscene/info[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mServing graph information on [[0m[1;32m/world/crip_world[0m[1;32m/[0m[1;32mscene/graph[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mServing full state on [[0m[1;32m/world/crip_world[0m[1;32m/[0m[1;32mstate[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mServing full state (async) on [[0m[1;32m/world/crip_world[0m[1;32m/[0m[1;32mstate_async[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPublishing scene information on [[0m[1;32m/world/crip_world/scene/info[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPublishing entity deletions on [[0m[1;32m/world/crip_world/scene/deletion[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPublishing state changes on [[0m[1;32m/world/crip_world/state[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPublishing pose messages on [[0m[1;32m/world/crip_world[0m[1;32m/[0m[1;32mpose/info[0m[1;32m][0m[1;32m[0m
+[gazebo-1] [1;32m[Msg] [0m[1;32mPublishing dynamic pose messages on [[0m[1;32m/world/crip_world[0m[1;32m/[0m[1;32mdynamic_pose/info[0m[1;32m][0m[1;32m[0m
+[lifecycle_manager-16] [INFO] [1796936653.523023482] [lifecycle_manager_navigation]: Server planner_server connected with bond.
+[lifecycle_manager-16] [INFO] [1796936653.523069949] [lifecycle_manager_navigation]: [34m[1mActivating behavior_server[0m[0m
+[behavior_server-12] [INFO] [1796936653.524042443] [behavior_server]: Activating
+[behavior_server-12] [INFO] [1796936653.524081306] [behavior_server]: Activating spin
+[behavior_server-12] [INFO] [1796936653.524092256] [behavior_server]: Activating backup
+[behavior_server-12] [INFO] [1796936653.524101233] [behavior_server]: Activating drive_on_heading
+[behavior_server-12] [INFO] [1796936653.524110130] [behavior_server]: Activating wait
+[behavior_server-12] [INFO] [1796936653.524123335] [behavior_server]: Creating bond (behavior_server) to lifecycle manager.
+[lifecycle_manager-16] [INFO] [1796936653.638758770] [lifecycle_manager_navigation]: Server behavior_server connected with bond.
+[lifecycle_manager-16] [INFO] [1796936653.638804385] [lifecycle_manager_navigation]: [34m[1mActivating velocity_smoother[0m[0m
+[velocity_smoother-15] [INFO] [1796936653.639502455] [velocity_smoother]: Activating
+[velocity_smoother-15] [INFO] [1796936653.640005388] [velocity_smoother]: Creating bond (velocity_smoother) to lifecycle manager.
+[lifecycle_manager-16] [INFO] [1796936653.757004387] [lifecycle_manager_navigation]: Server velocity_smoother connected with bond.
+[lifecycle_manager-16] [INFO] [1796936653.757815860] [lifecycle_manager_navigation]: [34m[1mActivating bt_navigator[0m[0m
+[bt_navigator-13] [INFO] [1796936653.759162576] [bt_navigator]: Activating
+[bt_navigator-13] [INFO] [1796936653.952062327] [bt_navigator]: Creating bond (bt_navigator) to lifecycle manager.
+[lifecycle_manager-16] [INFO] [1796936654.068801359] [lifecycle_manager_navigation]: Server bt_navigator connected with bond.
+[lifecycle_manager-16] [INFO] [1796936654.069638039] [lifecycle_manager_navigation]: [34m[1mActivating waypoint_follower[0m[0m
+[waypoint_follower-14] [INFO] [1796936654.070173603] [waypoint_follower]: Activating
+[waypoint_follower-14] [INFO] [1796936654.070215261] [waypoint_follower]: Creating bond (waypoint_follower) to lifecycle manager.
+[lifecycle_manager-16] [INFO] [1796936654.193620298] [lifecycle_manager_navigation]: Server waypoint_follower connected with bond.
+[lifecycle_manager-16] [INFO] [1796936654.193670232] [lifecycle_manager_navigation]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-16] [INFO] [1796936654.193678477] [lifecycle_manager_navigation]: [34m[1mCreating bond timer...[0m[0m
+[rviz2-5] [INFO] [1796936662.888966156] [rviz]: Message Filter dropping message: frame 'odom' at time 0.884 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[rviz2-5] [INFO] [1796936663.278641491] [rviz]: Message Filter dropping message: frame 'lidar_link' at time 0.200 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-11] [INFO] [1796936755.474864172] [global_costmap.global_costmap]: Message Filter dropping message: frame 'lidar_link' at time 82.100 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-11] [INFO] [1796936898.684139391] [global_costmap.global_costmap]: Message Filter dropping message: frame 'lidar_link' at time 192.800 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-9] [INFO] [1796936898.684200636] [local_costmap.local_costmap]: Message Filter dropping message: frame 'lidar_link' at time 192.800 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[llm_brain-20] [INFO] [1796937026.020776131] [llm_brain]: received mission: 'go to the charging station'
+[llm_brain-20] [INFO] [1796937026.085975018] [llm_brain]: plan accepted (1 tasks): Mock plan: navigate to the charging station
+[llm_brain-20] [INFO] [1796937026.087784434] [llm_brain]: [1/1] navigating to charging_station (5.20,5.20)
+[bt_navigator-13] [INFO] [1796937026.090658047] [bt_navigator]: Begin navigating from current location (-0.00, 0.00) to (5.20, 5.20)
+[llm_brain-20] [INFO] [1796937026.112069079] [llm_brain]: Nav2 goal accepted: 081e03b3372f4c5d99cb9c81425c4bb8
+[controller_server-9] [INFO] [1796937026.114190179] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-9] [WARN] [1796937026.114246565] [controller_server]: No goal checker was specified in parameter 'current_goal_checker'. Server will use only plugin loaded goal_checker . This warning will appear once.
+[controller_server-9] [WARN] [1796937026.114259930] [controller_server]: No progress checker was specified in parameter 'current_progress_checker'. Server will use only plugin loaded progress_checker . This warning will appear once.
+[controller_server-9] [INFO] [1796937027.214986932] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1796937028.215011569] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1796937029.214604457] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1796937030.215096915] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1796937031.315916166] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1796937032.314731199] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1796937033.314605732] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1796937034.318715925] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1796937035.414608386] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1796937036.414602888] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1796937037.415088724] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1796937038.414607465] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1796937039.414643089] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1796937040.514777659] [controller_server]: Passing new path to controller.
+[controller_server-9] [ERROR] [1796937041.317826660] [DWBLocalPlanner]: No valid trajectories out of 419! 
+[controller_server-9] [ERROR] [1796937041.317892023] [DWBLocalPlanner]: 1.00: BaseObstacle/Trajectory Hits Obstacle.
+[controller_server-9] [ERROR] [1796937041.318093221] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 419! 
+[controller_server-9] [WARN] [1796937041.319029919] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-9] [INFO] [1796937041.331533214] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-9] [INFO] [1796937041.333265204] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-9] [INFO] [1796937041.534280459] [controller_server]: Passing new path to controller.
+[controller_server-9] [WARN] [1796937041.544406372] [controller_server]: Control loop missed its desired rate of 10.0000 Hz. Current loop rate is 5.7143 Hz.
+[controller_server-9] [INFO] [1796937042.544950765] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1796937043.545088916] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1796937044.644529270] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1796937045.644533333] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1796937046.648680973] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1796937047.645279797] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1796937048.744521695] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1796937049.744533097] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1796937050.744766256] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1796937051.744529195] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1796937052.844567843] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1796937053.844622352] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1796937054.844533142] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1796937055.844525246] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1796937056.944530908] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1796937057.945692710] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1796937058.944530512] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1796937059.944623641] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1796937060.944522356] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1796937062.044760462] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1796937063.044530349] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1796937064.044853936] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1796937065.044664541] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1796937066.144867317] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1796937067.144569111] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1796937068.145457273] [controller_server]: Passing new path to controller.
+[controller_server-9] [INFO] [1796937068.447188633] [controller_server]: Reached the goal!
+[bt_navigator-13] [INFO] [1796937068.471261301] [bt_navigator]: Goal succeeded
+[llm_brain-20] [INFO] [1796937068.490769884] [llm_brain]: Nav2 result: SUCCEEDED goal_id=081e03b3372f4c5d99cb9c81425c4bb8 error_code=0 error_msg=''
+[llm_brain-20] [INFO] [1796937068.495654370] [llm_brain]: mission finished: success
+[planner_server-11] [INFO] [1796937256.527333297] [global_costmap.global_costmap]: Message Filter dropping message: frame 'lidar_link' at time 471.700 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-9] [INFO] [1796937256.546104320] [local_costmap.local_costmap]: Message Filter dropping message: frame 'lidar_link' at time 471.700 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[controller_server-9] [INFO] [1796937297.399665281] [local_costmap.local_costmap]: Message Filter dropping message: frame 'lidar_link' at time 502.100 for reason 'the timestamp on the message is earlier than all the data in the transform cache'
+[planner_server-11] [INFO] [1796937340.145820476] [global_costmap.global_costmap]: Message Filter dropping message: frame 'lidar_link' at time 534.200 for reason 'the timestamp on the message is earlier than all the data in the transform cache'

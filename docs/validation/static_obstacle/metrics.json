@@ -1,0 +1,38 @@
+{
+  "mission_end_event": "mission finished: success",
+  "mission_receipt_duration_s": 42.466796114,
+  "box_xy_width_depth_m": [
+    1.7,
+    2.2,
+    0.6,
+    0.6
+  ],
+  "nominal_robot_radius_m": 0.3,
+  "world_pose_samples": 331,
+  "max_pose_gap_sim_s": 0.1,
+  "sampled_nominal_minimum_clearance_m": 0.23185524595456636,
+  "robot_xy_at_min_m": [
+    0.9856851024695978,
+    2.83348638403054
+  ],
+  "samples_with_nominal_overlap_or_touch": 0,
+  "sampled_path_length_m": 7.915842045881912,
+  "minimum_valid_scan_range_m": 0.5449171662330627,
+  "scan_samples": 331,
+  "plan_samples": 42,
+  "topic_counts": {
+    "/cmd_vel": 2023,
+    "/safety/audit": 1395,
+    "/scan": 1004,
+    "/ground_truth/robot": 1002,
+    "/brain/explanation": 6,
+    "/plan": 42
+  },
+  "limitations": [
+    "Box geometry and position are supplied by the experimenter; verify spawn acknowledgement and no relocation.",
+    "Nominal circular robot radius, not exact collision footprint; sampled geometry is not contact sensing or continuous clearance.",
+    "Scan minimum may correspond to other obstacles; no obstacle identity inference.",
+    "Mission interval uses recorder receipt times; pose gaps use source simulation timestamps.",
+    "One simulated mission; no physical robot or certified safety claim."
+  ]
+}

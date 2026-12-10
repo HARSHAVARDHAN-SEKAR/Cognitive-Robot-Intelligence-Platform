@@ -1,0 +1,31 @@
+
+Files:             pedestrian_interaction_20261210_211014_0.mcap
+Bag size:          7.8 MiB
+Storage id:        mcap
+ROS Distro:        jazzy
+Duration:          65.656657498s
+Start:             Dec 10 2026 21:10:14.821125688 (1796937014.821125688)
+End:               Dec 10 2026 21:11:20.477783186 (1796937080.477783186)
+Messages:          61188
+Topic information: Topic: /amcl_pose | Type: geometry_msgs/msg/PoseWithCovarianceStamped | Count: 29 | Serialization Format: cdr
+                   Topic: /brain/explanation | Type: std_msgs/msg/String | Count: 6 | Serialization Format: cdr
+                   Topic: /brain/goal_pose | Type: geometry_msgs/msg/PoseStamped | Count: 1 | Serialization Format: cdr
+                   Topic: /clock | Type: rosgraph_msgs/msg/Clock | Count: 51308 | Serialization Format: cdr
+                   Topic: /cmd_vel | Type: geometry_msgs/msg/Twist | Count: 1031 | Serialization Format: cdr
+                   Topic: /cmd_vel_nav | Type: geometry_msgs/msg/Twist | Count: 424 | Serialization Format: cdr
+                   Topic: /cmd_vel_raw | Type: geometry_msgs/msg/Twist | Count: 871 | Serialization Format: cdr
+                   Topic: /global_costmap/costmap | Type: nav_msgs/msg/OccupancyGrid | Count: 1 | Serialization Format: cdr
+                   Topic: /ground_truth/pedestrians | Type: tf2_msgs/msg/TFMessage | Count: 518 | Serialization Format: cdr
+                   Topic: /ground_truth/robot | Type: geometry_msgs/msg/PoseStamped | Count: 518 | Serialization Format: cdr
+                   Topic: /local_costmap/costmap | Type: nav_msgs/msg/OccupancyGrid | Count: 51 | Serialization Format: cdr
+                   Topic: /local_plan | Type: nav_msgs/msg/Path | Count: 423 | Serialization Format: cdr
+                   Topic: /navigate_to_pose/_action/status | Type: action_msgs/msg/GoalStatusArray | Count: 2 | Serialization Format: cdr
+                   Topic: /odom | Type: nav_msgs/msg/Odometry | Count: 1521 | Serialization Format: cdr
+                   Topic: /perception/front_range | Type: std_msgs/msg/Float32 | Count: 517 | Serialization Format: cdr
+                   Topic: /plan | Type: nav_msgs/msg/Path | Count: 42 | Serialization Format: cdr
+                   Topic: /safety/audit | Type: std_msgs/msg/String | Count: 398 | Serialization Format: cdr
+                   Topic: /scan | Type: sensor_msgs/msg/LaserScan | Count: 517 | Serialization Format: cdr
+                   Topic: /tf | Type: tf2_msgs/msg/TFMessage | Count: 3009 | Serialization Format: cdr
+                   Topic: /tf_static | Type: tf2_msgs/msg/TFMessage | Count: 1 | Serialization Format: cdr
+Service:           0
+Service information: 

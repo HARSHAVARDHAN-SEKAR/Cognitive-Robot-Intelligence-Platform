@@ -1,0 +1,21 @@
+
+Files:             static_obstacle_20261210_221834_0.mcap
+Bag size:          6.8 MiB
+Storage id:        mcap
+ROS Distro:        jazzy
+Duration:          129.620150759s
+Start:             Dec 10 2026 22:18:35.959109739 (1796941115.959109739)
+End:               Dec 10 2026 22:20:45.579260498 (1796941245.579260498)
+Messages:          9775
+Topic information: Topic: /brain/explanation | Type: std_msgs/msg/String | Count: 6 | Serialization Format: cdr
+                   Topic: /cmd_vel | Type: geometry_msgs/msg/Twist | Count: 2023 | Serialization Format: cdr
+                   Topic: /cmd_vel_raw | Type: geometry_msgs/msg/Twist | Count: 874 | Serialization Format: cdr
+                   Topic: /ground_truth/robot | Type: geometry_msgs/msg/PoseStamped | Count: 1002 | Serialization Format: cdr
+                   Topic: /local_costmap/costmap | Type: nav_msgs/msg/OccupancyGrid | Count: 52 | Serialization Format: cdr
+                   Topic: /local_plan | Type: nav_msgs/msg/Path | Count: 424 | Serialization Format: cdr
+                   Topic: /odom | Type: nav_msgs/msg/Odometry | Count: 2953 | Serialization Format: cdr
+                   Topic: /plan | Type: nav_msgs/msg/Path | Count: 42 | Serialization Format: cdr
+                   Topic: /safety/audit | Type: std_msgs/msg/String | Count: 1395 | Serialization Format: cdr
+                   Topic: /scan | Type: sensor_msgs/msg/LaserScan | Count: 1004 | Serialization Format: cdr
+Service:           0
+Service information: 

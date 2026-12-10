@@ -1,0 +1,21 @@
+{
+  "actor_names": [
+    "campus_pedestrian"
+  ],
+  "actor_samples": 149,
+  "robot_samples": 148,
+  "sim_span_s": 14.8,
+  "actor_max_displacement_from_first_m": 1.8599901234567897,
+  "actor_sim_sample_rate_hz": 10.0,
+  "finite": true,
+  "strictly_increasing_actor_stamps": true,
+  "frame_ids": [
+    "world"
+  ],
+  "limitations": [
+    "ECM sample timestamp; rendering update latency is not measured",
+    "Simulator ground truth only; not sensor-based tracking",
+    "No physical collision or minimum clearance claim"
+  ],
+  "passed": true
+}
