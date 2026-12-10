@@ -1,6 +1,9 @@
 <?xml version='1.0' encoding='utf-8'?>
 <sdf version="1.10">
   <world name="crip_world">
+    <!-- Simulator-only actor ground truth; not a navigation input. -->
+    <plugin filename="libcrip_actor_pose_publisher.so" name="crip::ActorPosePublisher"/>
+
     <physics name="1ms" type="ignored">
       <max_step_size>0.001</max_step_size>
       <real_time_factor>1.0</real_time_factor>
