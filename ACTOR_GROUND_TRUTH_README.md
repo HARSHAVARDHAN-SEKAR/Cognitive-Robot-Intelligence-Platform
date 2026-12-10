@@ -1,0 +1,7 @@
+# CRIP actor ground truth (experimental)
+
+ROS 2 Jazzy / Gazebo Harmonic only. The world plugin reads the rendered actor's ECM WorldPose and the physics robot model world pose at 10 Hz simulation sampling. It publishes only `/ground_truth/pedestrians` (TFMessage, **not** `/tf`) and `/ground_truth/robot` (PoseStamped). Actor names identify transforms; the frame is `world`, not `map`. The timestamp is the ECM sampling time, not the original rendering update time. An absent WorldPose is not replaced with the actor origin or an assumed route. The existing predictor and safety system are deliberately unchanged. No physical collision detection, independent measurement or sensor-based tracking is claimed.
+
+From the repository root, copy the new package and scripts, run `python3 scripts/enable_actor_ground_truth.py --check` then run without `--check`. Build the existing Docker image using its colcon build. The ament environment hook supplies the Gazebo plugin search path after sourcing the overlay. Use the same three Compose files as the campus recording experiment. Spawn one pedestrian and run `check_actor_ground_truth.py` in the ROS container, saving CSV/JSON to `/recordings`. A successful smoke test requires motion, named samples, valid coordinates and increasing simulation timestamps. It does not validate accuracy or true rendering latency.
+
+No mesh asset included. C++ compilation and Gazebo runtime must be validated on the user's actual Docker environment; the provided files were not compiled here.

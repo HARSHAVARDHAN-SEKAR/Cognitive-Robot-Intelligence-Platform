@@ -44,22 +44,24 @@ def test_speed_limit_clamps():
     assert abs(r.command.w) <= 1.0 + 1e-9
 
 
-def test_geofence_recovers_at_boundary():
-    """At the edge the robot must not go forward; with space behind it
-    REVERSES (turning alone cannot change x/y) and turns hard."""
-    r = eng().check(Command(0.2, 0.0),
-                    SafetyContext(front=5.0, x=4.7, prev_v=0.2))
+def test_geofence_hard_stop_at_boundary():
+    r = eng().check(
+        Command(0.2, 0.5),
+        SafetyContext(x=4.7, prev_v=0.2)
+    )
     assert r.vetoed
-    assert r.command.v <= 0.0          # never forward
-    assert abs(r.command.w) > 0.1      # actively turning away
+    assert r.command.v == 0.0
+    assert r.command.w == 0.0
 
 
-def test_geofence_blocked_behind_turns_only():
-    r = eng().check(Command(0.2, 0.0),
-                    SafetyContext(front=5.0, rear=0.3, x=4.7, prev_v=0.2))
+def test_geofence_hard_stop_with_blocked_rear():
+    r = eng().check(
+        Command(0.2, 0.5),
+        SafetyContext(x=4.7, rear=0.2)
+    )
     assert r.vetoed
-    assert r.command.v == 0.0          # cannot reverse into obstacle
-    assert abs(r.command.w) > 0.1
+    assert r.command.v == 0.0
+    assert r.command.w == 0.0
 
 
 def test_geofence_allows_inside():
@@ -134,3 +136,52 @@ def test_sign_flip_reverse_passes_rate_limit():
     r = eng().check(Command(-0.15, 0.0),
                     SafetyContext(front=5.0, rear=5.0, prev_v=0.25))
     assert r.command.v < 0.0
+
+
+def test_estop_cannot_be_overridden_by_geofence():
+    r = eng().check(
+        Command(0.26, 0.8),
+        SafetyContext(
+            x=4.7, rear=5.0, estop=True,
+            prev_v=0.26, prev_w=0.8
+        )
+    )
+    assert r.vetoed
+    assert r.command.v == 0.0
+    assert r.command.w == 0.0
+
+
+def test_watchdog_cannot_be_overridden_by_geofence():
+    r = eng().check(
+        Command(0.26, 0.8),
+        SafetyContext(
+            x=4.7, rear=5.0, watchdog=True,
+            prev_v=0.26, prev_w=0.8
+        )
+    )
+    assert r.vetoed
+    assert r.command.v == 0.0
+    assert r.command.w == 0.0
+
+
+def test_estop_and_watchdog_together():
+    r = eng().check(
+        Command(0.26, -0.8),
+        SafetyContext(
+            x=4.7, estop=True, watchdog=True
+        )
+    )
+    assert r.vetoed
+    assert r.command.v == 0.0
+    assert r.command.w == 0.0
+
+
+def test_campus_geofence_boundary():
+    e = SafetyEngine(cfg=SafetyConfig(arena_half=7.9))
+    r = e.check(
+        Command(0.2, 0.5),
+        SafetyContext(x=7.6, y=0.0)
+    )
+    assert r.vetoed
+    assert r.command.v == 0.0
+    assert r.command.w == 0.0

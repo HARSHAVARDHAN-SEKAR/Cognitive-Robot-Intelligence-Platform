@@ -31,9 +31,11 @@ from crip_dashboard.state import DashboardState
 
 try:
     from crip_interfaces.srv import PlanMission
+    from crip_interfaces.msg import SceneAssessment
     _HAVE_BRAIN = True
 except ImportError:
     PlanMission = None
+    SceneAssessment = None
     _HAVE_BRAIN = False
 
 
@@ -58,7 +60,14 @@ class DashboardNode(Node):
         self.port = int(self.get_parameter('port').value)
 
         self.state = DashboardState()
-        self.state.set_obstacles(WORLD_OBSTACLES)
+        self.declare_parameter('scenario', 'arena')
+        obstacles = list(WORLD_OBSTACLES)
+        if self.get_parameter('scenario').value == 'campus':
+            obstacles.extend([
+                {'x': -3.5, 'y': 3.9, 'r': 1.2, 'shape': 'box'},
+                {'x': 0.0, 'y': -5.7, 'r': 1.2, 'shape': 'box'},
+            ])
+        self.state.set_obstacles(obstacles)
 
         # health monitor (review improvement): topic activity = heartbeat
         from crip_dashboard.health import HealthMonitor
@@ -73,10 +82,14 @@ class DashboardNode(Node):
 
         self.create_subscription(Odometry, 'odom', self.on_odom,
                                  qos_profile_sensor_data)
-        self.create_subscription(PoseStamped, 'goal_pose', self.on_goal, 10)
+        # Brain's visualization topic is distinct from Nav2's goal input.
+        self.create_subscription(PoseStamped, 'brain/goal_pose', self.on_goal, 10)
         self.create_subscription(String, 'brain/explanation', self.on_brain, 10)
         self.create_subscription(String, 'prediction/summary', self.on_pred, 10)
-        self.create_subscription(String, 'vlm/assessment', self.on_vlm_str, 10)
+        if SceneAssessment is not None:
+            self.create_subscription(
+                SceneAssessment, 'vlm/assessment',
+                self.on_vlm_assessment, 10)
         self.create_subscription(String, 'vlm/alert', self.on_vlm_alert, 10)
         self.create_subscription(String, 'learning/status', self.on_learning, 10)
         self.create_subscription(String, 'safety/audit', self.on_safety, 10)
@@ -119,10 +132,12 @@ class DashboardNode(Node):
             # simple 2-point predicted segment (full path also on /prediction/tracks)
             self.state.update_prediction(tid, [cur, end])
 
-    def on_vlm_str(self, msg):
-        # SceneAssessment is published as a typed msg, but we also accept a
-        # String fallback; here we only get risk via the alert topic.
-        pass
+    def on_vlm_assessment(self, msg):
+        self.health.beat('vlm')
+        self.state.update_vlm(
+            msg.risk_level,
+            msg.rationale or msg.caption
+        )
 
     def on_vlm_alert(self, msg):
         self.health.beat('vlm')
@@ -207,9 +222,26 @@ class DashboardNode(Node):
                 node.state.add_event('operator', f'mission (no brain): {text}')
                 return {"ok": False, "error": "brain service unavailable"}
             req = PlanMission.Request(mission=text)
+            import asyncio
+            import time
             fut = node.cli_brain.call_async(req)
-            node.state.add_event('operator', f'mission: {text}')
-            return {"ok": True, "submitted": text}
+            node.state.add_event('operator', f'mission submitted: {text}')
+            deadline = time.monotonic() + 90.0
+            while not fut.done() and time.monotonic() < deadline:
+                await asyncio.sleep(0.05)
+            if not fut.done():
+                return {"ok": False, "error": "plan response timed out; check mission status before retrying"}
+            try:
+                result = fut.result()
+            except Exception as exc:
+                return {"ok": False, "error": str(exc)}
+            if result is None or not result.accepted:
+                reason = result.rejection_reason if result else "no plan response"
+                node.state.add_event('operator', f'mission rejected: {reason}')
+                return {"ok": False, "error": reason}
+            node.state.add_event('operator', f'plan accepted: {result.summary}')
+            return {"ok": True, "submitted": text, "accepted": True,
+                    "summary": result.summary}
 
         def serve():
             uvicorn.run(app, host='0.0.0.0', port=self.port, log_level='warning')

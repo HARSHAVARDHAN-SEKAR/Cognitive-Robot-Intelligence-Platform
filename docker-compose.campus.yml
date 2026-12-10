@@ -1,0 +1,11 @@
+# Opt-in campus scenario. Create the separate database before launch.
+services:
+  crip:
+    environment:
+      LIBGL_ALWAYS_SOFTWARE: "1"
+      GALLIUM_DRIVER: "llvmpipe"
+      QT_X11_NO_MITSHM: "1"
+      QT_QPA_PLATFORM: "xcb"
+      GZ_IP: "127.0.0.1"
+      CRIP_PG_DSN: "postgresql://crip:crip@127.0.0.1:5432/crip_campus"
+    command: ["ros2", "launch", "crip_bringup", "mission.launch.py", "scenario:=campus"]

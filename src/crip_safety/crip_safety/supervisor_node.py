@@ -52,7 +52,7 @@ class SupervisorNode(Node):
 
         self.ctx = SafetyContext()
         self._raw = Command(0.0, 0.0)
-        self._last_cmd_t = 0.0
+        self._last_cmd_t = None
         self._prev_out = Command(0.0, 0.0)
 
         # BUGFIX (supervisor was BLIND: "LIDAR 0.0 Hz 0 beams [NO DATA]"):
@@ -146,10 +146,16 @@ class SupervisorNode(Node):
 
     def tick(self):
         # watchdog: stale command -> treat as stop request
-        stale = (self.now() - self._last_cmd_t) > self.cmd_timeout
+        now = self.now()
+        stale = (
+            self._last_cmd_t is None
+            or now < self._last_cmd_t
+            or now - self._last_cmd_t > self.cmd_timeout
+        )
         raw = Command(0.0, 0.0) if stale else self._raw.copy()
 
         self.ctx.estop = self._estop
+        self.ctx.watchdog = stale
         self.ctx.prev_v = self._prev_out.v
         self.ctx.prev_w = self._prev_out.w
 
