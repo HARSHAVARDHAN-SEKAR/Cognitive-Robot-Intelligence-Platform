@@ -18,12 +18,15 @@ To put the supervisor in charge, sources publish to /cmd_vel_raw instead of
 so a crashed upstream node cannot leave the robot driving.
 """
 import math
+import json
 
 import rclpy
 from rclpy.node import Node
 from rclpy.qos import (QoSProfile, QoSReliabilityPolicy, QoSHistoryPolicy,
-                       qos_profile_sensor_data)
-from geometry_msgs.msg import Twist
+                       qos_profile_sensor_data, DurabilityPolicy)
+from geometry_msgs.msg import Twist, PoseStamped
+from tf2_msgs.msg import TFMessage
+from crip_safety.predictive_guard import PredictiveGuard, applied_scale
 from sensor_msgs.msg import LaserScan
 from nav_msgs.msg import Odometry
 from std_msgs.msg import Bool, String
@@ -41,6 +44,8 @@ class SupervisorNode(Node):
         self.declare_parameter('max_v', 0.26)
         self.declare_parameter('stop_distance', 0.35)
         self.declare_parameter('arena_half', 5.0)
+        self.declare_parameter('predictive_mode', 'off')
+        self._predictive_guard = PredictiveGuard()
 
         cfg = SafetyConfig(
             max_v=float(self.get_parameter('max_v').value),
@@ -86,10 +91,17 @@ class SupervisorNode(Node):
 
         self.cmd_pub = self.create_publisher(Twist, '/cmd_vel', 10)
         self.audit_pub = self.create_publisher(String, '/safety/audit', 10)
+        state_qos = QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL,
+                               reliability=QoSReliabilityPolicy.RELIABLE)
+        self.estop_state_pub = self.create_publisher(Bool, '/safety/estop_state', state_qos)
+        self.risk_pub = self.create_publisher(String, '/experiment/predictive_risk', 10)
+        self.create_subscription(PoseStamped, '/ground_truth/robot', self.on_gt_robot, 10)
+        self.create_subscription(TFMessage, '/ground_truth/pedestrians', self.on_gt_actor, 10)
 
         period = 1.0 / float(self.get_parameter('rate').value)
         self.create_timer(period, self.tick)
         self._estop = False
+        self.estop_state_pub.publish(Bool(data=False))
         self.get_logger().info('safety_supervisor active (gating /cmd_vel_raw -> /cmd_vel)')
 
     def on_raw(self, msg: Twist):
@@ -135,6 +147,24 @@ class SupervisorNode(Node):
         elif not msg.data and self._estop:
             self.get_logger().info('emergency stop cleared')
         self._estop = bool(msg.data)
+        self.estop_state_pub.publish(Bool(data=self._estop))
+
+    @staticmethod
+    def _stamp_ns(header):
+        return header.stamp.sec*1_000_000_000 + header.stamp.nanosec
+
+    def on_gt_robot(self, msg):
+        if msg.header.frame_id != 'world':
+            return
+        p, q = msg.pose.position, msg.pose.orientation
+        yaw = math.atan2(2*(q.w*q.z+q.x*q.y), 1-2*(q.y*q.y+q.z*q.z))
+        self._predictive_guard.observe('robot', self._stamp_ns(msg.header), (p.x,p.y,yaw))
+
+    def on_gt_actor(self, msg):
+        for tf in msg.transforms:
+            if tf.header.frame_id == 'world' and tf.child_frame_id == 'campus_pedestrian':
+                p = tf.transform.translation
+                self._predictive_guard.observe('actor', self._stamp_ns(tf.header), (p.x,p.y))
 
     def on_confidence(self, msg: String):
         # format "source:0.87"
@@ -170,6 +200,19 @@ class SupervisorNode(Node):
             if fused['policy'] == HOLD:
                 self.audit_pub.publish(String(
                     data=f"confidence HOLD -- {fused['reason']}"))
+
+        # Final reduction only: cannot bypass E-stop, watchdog or earlier rules.
+        mode = self.get_parameter('predictive_mode').value
+        if mode != 'off':
+            ns = self.get_clock().now().nanoseconds
+            risk = self._predictive_guard.evaluate(ns, out.v)
+            scale = applied_scale(mode, risk['scale'])
+            candidate_v, candidate_w = out.v, out.w
+            out = Command(out.v*scale, out.w*scale) if scale > 0 else Command()
+            self.risk_pub.publish(String(data=json.dumps(dict(
+                risk, mode=mode, stamp_ns=ns, applied_scale=scale,
+                candidate_v=candidate_v, candidate_w=candidate_w,
+                output_v=out.v, output_w=out.w))))
 
         twist = Twist()
         twist.linear.x = out.v

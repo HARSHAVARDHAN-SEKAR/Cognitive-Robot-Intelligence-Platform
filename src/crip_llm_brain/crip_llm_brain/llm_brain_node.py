@@ -36,7 +36,8 @@ from rclpy.action import ActionClient
 from rclpy.executors import MultiThreadedExecutor
 from rclpy.callback_groups import ReentrantCallbackGroup
 from geometry_msgs.msg import PoseStamped, Point
-from std_msgs.msg import String
+from std_msgs.msg import String, Bool
+from rclpy.qos import QoSProfile, DurabilityPolicy, ReliabilityPolicy
 
 from crip_interfaces.srv import (PlanMission, HaveISeen, QueryEntities,
                                  AnalyzeScene, RecordExperience,
@@ -84,6 +85,14 @@ class LLMBrainNode(Node):
         self.declare_parameter('nav_timeout', 120.0)
 
         self._exec_lock = threading.Lock()
+        self._safety_lock = threading.Lock()
+        self._estop_state = None
+        self._mission_abort = threading.Event()
+        self._nav_uncertain = threading.Event()
+        state_qos = QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL,
+                               reliability=ReliabilityPolicy.RELIABLE)
+        self.create_subscription(Bool, '/safety/estop_state',
+                                 self._on_estop_state, state_qos)
 
         self.plan_srv = self.create_service(
             PlanMission, '~/plan_mission', self.handle_plan_mission,
@@ -94,6 +103,19 @@ class LLMBrainNode(Node):
             PoseStamped, 'brain/goal_pose', 10)
 
         self.get_logger().info('llm_brain node ready')
+
+    def _on_estop_state(self, msg):
+        with self._safety_lock:
+            self._estop_state = bool(msg.data)
+            if msg.data:
+                self._mission_abort.set()
+
+    def _wait_navigation(self, future, timeout):
+        end = time.monotonic() + timeout
+        while rclpy.ok() and not future.done() and time.monotonic() < end:
+            if self._mission_abort.wait(0.02):
+                break
+        return future.done()
 
     # ---- world-model helpers ----
     def _known_labels(self, timeout=2.0):
@@ -150,6 +172,12 @@ class LLMBrainNode(Node):
 
         worker_started = False
         try:
+            with self._safety_lock:
+                if self._estop_state is not False:
+                    return self._reject(resp, "E-stop engaged or state unavailable")
+                if self._nav_uncertain.is_set():
+                    return self._reject(resp, "previous Nav2 goal state uncertain; verify and restart")
+                self._mission_abort.clear()
             self._explain(f"received mission: {mission!r}")
             # Memory is advisory; its failure must not block planning.
             try:
@@ -184,6 +212,8 @@ class LLMBrainNode(Node):
                     return self._reject(resp, "wait duration exceeds 30 seconds")
                 grounded_tasks.append(msg)
 
+            if self._mission_abort.is_set():
+                return self._reject(resp, "mission interrupted by E-stop during planning")
             resp.accepted = True
             resp.tasks = grounded_tasks
             resp.summary = plan.summary
@@ -261,8 +291,16 @@ class LLMBrainNode(Node):
 
         nav_goal = NavigateToPose.Goal()
         nav_goal.pose = goal
-        send_future = self._nav_client.send_goal_async(nav_goal)
-        if not self._wait(send_future, 10.0):
+        if self._mission_abort.is_set():
+            self._explain("E-stop: navigation dispatch blocked")
+            return False
+        try:
+            send_future = self._nav_client.send_goal_async(nav_goal)
+        except Exception:
+            self._nav_uncertain.set()
+            raise
+        if not self._wait_navigation(send_future, 10.0):
+            self._nav_uncertain.set()
             # If a goal is accepted after this timeout, request cancellation.
             def cancel_late_goal(future):
                 try:
@@ -272,27 +310,35 @@ class LLMBrainNode(Node):
                 except Exception as exc:
                     self.get_logger().warning(f"late goal cancellation failed: {exc}")
             send_future.add_done_callback(cancel_late_goal)
-            self._explain("Nav2 goal acceptance timed out; cancellation requested if accepted later")
+            self._explain("Nav2 acceptance interrupted or timed out; cancellation requested if accepted later; new missions blocked")
             return False
-        handle = send_future.result()
+        try:
+            handle = send_future.result()
+        except Exception:
+            self._nav_uncertain.set()
+            raise
         if not handle or not handle.accepted:
             self._explain("Nav2 rejected the goal")
             return False
 
         goal_id = bytes(handle.goal_id.uuid).hex()
         self._explain(f"Nav2 goal accepted: {goal_id}")
+        # Treat the goal as uncertain until a terminal action result arrives.
+        self._nav_uncertain.set()
         result_future = handle.get_result_async()
-        if not self._wait(result_future, timeout):
-            self._explain("Nav2 navigation timed out; requesting cancellation")
+        done = self._wait_navigation(result_future, timeout)
+        interrupted = self._mission_abort.is_set() or not done
+        if interrupted and not result_future.done():
+            reason = "E-stop" if self._mission_abort.is_set() else "navigation timeout"
+            self._explain(f"{reason}: requesting active Nav2 goal cancellation")
             cancel_future = handle.cancel_goal_async()
             if not self._wait(cancel_future, 5.0):
                 self._explain("Nav2 cancellation response not received")
             elif not cancel_future.result().goals_canceling:
                 self._explain("Nav2 cancellation not confirmed")
-            # A cancellation response is not a terminal action result.
             if not self._wait(result_future, 5.0):
-                self._explain("Nav2 terminal result not received; verify robot state")
-            return False
+                self._explain("Nav2 terminal result not received; new missions blocked")
+                return False
 
         result = result_future.result()
         if result is None:
@@ -305,7 +351,10 @@ class LLMBrainNode(Node):
         name = {4: "SUCCEEDED", 5: "CANCELED", 6: "ABORTED"}.get(status, str(status))
         self._explain(f"Nav2 result: {name} goal_id={goal_id} "
                       f"error_code={error_code} error_msg={error_msg!r}")
-        return status == 4 and error_code == 0
+        if status in (4, 5, 6):
+            self._nav_uncertain.clear()
+        return (status == 4 and error_code == 0 and not interrupted
+                and not self._mission_abort.is_set())
 
     # ---- execution ----
     def _execute(self, tasks, mission=""):
@@ -313,6 +362,9 @@ class LLMBrainNode(Node):
         outcome = "failure"
         try:
             for i, t in enumerate(tasks, 1):
+                if self._mission_abort.is_set():
+                    self._explain("E-stop: aborting remaining mission tasks")
+                    break
                 if t.action == "navigate_to":
                     self._explain(
                         f"[{i}/{len(tasks)}] navigating to {t.target_label} "
@@ -324,7 +376,8 @@ class LLMBrainNode(Node):
                         break
                 elif t.action == "wait":
                     self._explain(f"[{i}/{len(tasks)}] waiting {t.duration:.1f}s")
-                    time.sleep(t.duration)
+                    if self._mission_abort.wait(t.duration):
+                        break
                 elif t.action == "report":
                     ok, desc = self._vlm_report(t.target_label)
                     self._explain(f"[{i}/{len(tasks)}] report: {desc}")
@@ -334,7 +387,8 @@ class LLMBrainNode(Node):
                     self._explain(f"unsupported task: {t.action}")
                     break
             else:
-                outcome = "success"
+                if not self._mission_abort.is_set():
+                    outcome = "success"
         except Exception as exc:
             self._explain(f"mission execution failed: {exc}")
         finally:
