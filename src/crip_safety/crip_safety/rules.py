@@ -58,6 +58,7 @@ class SafetyContext:
     dt: float = 0.1
     # hard external emergency stop
     estop: bool = False
+    watchdog: bool = False
 
 
 @dataclass
@@ -166,34 +167,23 @@ class SideClearanceRule(Rule):
 
 
 class GeofenceRule(Rule):
-    """Keep the robot inside the arena and RECOVER if it reaches the edge.
-
-    Turning in place cannot change x/y, so recovery must REVERSE -- that is
-    the only motion that moves the robot back toward the centre. The turn is
-    strong and directed away from the nearest violated wall, so the robot
-    ends up facing back inside instead of oscillating along the boundary.
-    """
+    """Stop when the robot reaches the safety boundary."""
     name = "geofence"
 
     def apply(self, cmd, ctx, cfg):
         limit = cfg.arena_half - cfg.geofence_margin
-        at_edge = abs(ctx.x) >= limit or abs(ctx.y) >= limit
-        if not at_edge:
-            return Verdict(Decision.ALLOW, cmd, self.name, "inside geofence")
 
-        # hard turn away from whichever wall is nearest
-        if abs(ctx.x) >= abs(ctx.y):
-            turn = -0.9 if ctx.x > 0 else 0.9
-        else:
-            turn = -0.9 if ctx.y > 0 else 0.9
-
-        if ctx.rear > 0.6:
+        if abs(ctx.x) >= limit or abs(ctx.y) >= limit:
             return Verdict(
-                Decision.VETO, Command(-cfg.reverse_speed, turn), self.name,
-                f"boundary ({ctx.x:.1f},{ctx.y:.1f}); reversing + turning")
+                Decision.VETO,
+                Command(0.0, 0.0),
+                self.name,
+                f"boundary ({ctx.x:.2f},{ctx.y:.2f}); hard stop"
+            )
+
         return Verdict(
-            Decision.VETO, Command(0.0, turn), self.name,
-            f"boundary ({ctx.x:.1f},{ctx.y:.1f}); blocked behind, turning")
+            Decision.ALLOW, cmd, self.name, "inside geofence"
+        )
 
 
 class RateLimitRule(Rule):
@@ -257,6 +247,17 @@ class SafetyEngine:
         self.cfg = cfg or SafetyConfig()
 
     def check(self, cmd: Command, ctx: SafetyContext) -> EngineResult:
+        if ctx.estop:
+            verdict = EStopRule().apply(cmd, ctx, self.cfg)
+            return EngineResult(Command(), True, [verdict])
+
+        if ctx.watchdog:
+            verdict = Verdict(
+                Decision.VETO, Command(), "watchdog",
+                "missing or expired velocity command"
+            )
+            return EngineResult(Command(), True, [verdict])
+
         current = cmd.copy()
         decisions: List[Verdict] = []
         vetoed = False
@@ -266,6 +267,9 @@ class SafetyEngine:
             current = verdict.command
             if verdict.decision == Decision.VETO:
                 vetoed = True
-                # a veto forces stop of forward motion but lets later rules
-                # (e.g. rate limit) still shape the result
+                # A full-stop veto must not be overridden.
+                if current.v == 0.0 and current.w == 0.0:
+                    return EngineResult(
+                        Command(), True, decisions
+                    )
         return EngineResult(command=current, vetoed=vetoed, decisions=decisions)
