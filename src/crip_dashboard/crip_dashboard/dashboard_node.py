@@ -31,9 +31,11 @@ from crip_dashboard.state import DashboardState
 
 try:
     from crip_interfaces.srv import PlanMission
+    from crip_interfaces.msg import SceneAssessment
     _HAVE_BRAIN = True
 except ImportError:
     PlanMission = None
+    SceneAssessment = None
     _HAVE_BRAIN = False
 
 
@@ -84,7 +86,10 @@ class DashboardNode(Node):
         self.create_subscription(PoseStamped, 'brain/goal_pose', self.on_goal, 10)
         self.create_subscription(String, 'brain/explanation', self.on_brain, 10)
         self.create_subscription(String, 'prediction/summary', self.on_pred, 10)
-        self.create_subscription(String, 'vlm/assessment', self.on_vlm_str, 10)
+        if SceneAssessment is not None:
+            self.create_subscription(
+                SceneAssessment, 'vlm/assessment',
+                self.on_vlm_assessment, 10)
         self.create_subscription(String, 'vlm/alert', self.on_vlm_alert, 10)
         self.create_subscription(String, 'learning/status', self.on_learning, 10)
         self.create_subscription(String, 'safety/audit', self.on_safety, 10)
@@ -127,10 +132,12 @@ class DashboardNode(Node):
             # simple 2-point predicted segment (full path also on /prediction/tracks)
             self.state.update_prediction(tid, [cur, end])
 
-    def on_vlm_str(self, msg):
-        # SceneAssessment is published as a typed msg, but we also accept a
-        # String fallback; here we only get risk via the alert topic.
-        pass
+    def on_vlm_assessment(self, msg):
+        self.health.beat('vlm')
+        self.state.update_vlm(
+            msg.risk_level,
+            msg.rationale or msg.caption
+        )
 
     def on_vlm_alert(self, msg):
         self.health.beat('vlm')

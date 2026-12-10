@@ -1,0 +1,4 @@
+services:
+  crip:
+    volumes:
+      - ${HOME}/CRIP_RECORDINGS:/recordings
