@@ -1,0 +1,43 @@
+{
+  "test": "isolated installed ROS 2 supervisor; synthetic clear scan and origin odometry",
+  "clock": "wall time; monotonic local publish/receipt observations",
+  "ros_domain_id": 77,
+  "output_topic": "/watchdog_test/cmd_vel",
+  "configured_timeout_s": 0.5,
+  "startup_zero_check_passed": true,
+  "trials": [
+    {
+      "trial": 1,
+      "moving_samples_before_cut": 6,
+      "first_zero_receipt_after_last_publish_s": 0.5299185949843377,
+      "settled_output_samples": 24,
+      "settled_nonzero_samples": 0,
+      "watchdog_audit_samples": 30,
+      "passed": true
+    },
+    {
+      "trial": 2,
+      "moving_samples_before_cut": 6,
+      "first_zero_receipt_after_last_publish_s": 0.5496792520862073,
+      "settled_output_samples": 27,
+      "settled_nonzero_samples": 0,
+      "watchdog_audit_samples": 31,
+      "passed": true
+    },
+    {
+      "trial": 3,
+      "moving_samples_before_cut": 6,
+      "first_zero_receipt_after_last_publish_s": 0.5156728710280731,
+      "settled_output_samples": 25,
+      "settled_nonzero_samples": 0,
+      "watchdog_audit_samples": 31,
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "limitations": [
+    "No robot or actuator motion tested",
+    "Synthetic sensor inputs; no simulation-time pause or clock-jump test",
+    "Timing is last test publication to first local zero receipt, not exact supervisor input timeout or hardware latency"
+  ]
+}

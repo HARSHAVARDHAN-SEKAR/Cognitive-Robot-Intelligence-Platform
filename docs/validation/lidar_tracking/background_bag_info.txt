@@ -1,0 +1,14 @@
+
+Files:             lidar_background_20261210_235043_0.mcap
+Bag size:          413.5 KiB
+Storage id:        mcap
+ROS Distro:        jazzy
+Duration:          16.478934064s
+Start:             Dec 10 2026 22:50:51.928423600 (1796943051.928423600)
+End:               Dec 10 2026 22:51:08.407357664 (1796943068.407357664)
+Messages:          260
+Topic information: Topic: /ground_truth/pedestrians | Type: tf2_msgs/msg/TFMessage | Count: 0 | Serialization Format: cdr
+                   Topic: /ground_truth/robot | Type: geometry_msgs/msg/PoseStamped | Count: 131 | Serialization Format: cdr
+                   Topic: /scan | Type: sensor_msgs/msg/LaserScan | Count: 129 | Serialization Format: cdr
+Service:           0
+Service information: 

@@ -1,0 +1,7 @@
+receipt_ns,event
+1796941161160165163,received mission: 'go to the charging station'
+1796941161229311875,plan accepted (1 tasks): Mock plan: navigate to the charging station
+1796941161230746585,"[1/1] navigating to charging_station (5.20,5.20)"
+1796941161256553249,Nav2 goal accepted: f248db41a9ae4fbf9e7695d9ed62a6f8
+1796941203694582048,Nav2 result: SUCCEEDED goal_id=f248db41a9ae4fbf9e7695d9ed62a6f8 error_code=0 error_msg=''
+1796941203697542699,mission finished: success

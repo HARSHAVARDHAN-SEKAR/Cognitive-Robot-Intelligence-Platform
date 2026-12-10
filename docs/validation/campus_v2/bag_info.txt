@@ -1,0 +1,34 @@
+
+Files:             campus_pedestrian_20261210_193324_0.mcap
+Bag size:          1.6 GiB
+Storage id:        mcap
+ROS Distro:        jazzy
+Duration:          155.007203500s
+Start:             Dec 10 2026 19:33:25.542627796 (1796931205.542627796)
+End:               Dec 10 2026 19:36:00.549831296 (1796931360.549831296)
+Messages:          155591
+Topic information: Topic: /amcl_pose | Type: geometry_msgs/msg/PoseWithCovarianceStamped | Count: 28 | Serialization Format: cdr
+                   Topic: /brain/explanation | Type: std_msgs/msg/String | Count: 6 | Serialization Format: cdr
+                   Topic: /brain/goal_pose | Type: geometry_msgs/msg/PoseStamped | Count: 1 | Serialization Format: cdr
+                   Topic: /camera/image_raw | Type: sensor_msgs/msg/Image | Count: 1877 | Serialization Format: cdr
+                   Topic: /clock | Type: rosgraph_msgs/msg/Clock | Count: 125068 | Serialization Format: cdr
+                   Topic: /cmd_vel | Type: geometry_msgs/msg/Twist | Count: 2504 | Serialization Format: cdr
+                   Topic: /cmd_vel_nav | Type: geometry_msgs/msg/Twist | Count: 394 | Serialization Format: cdr
+                   Topic: /cmd_vel_raw | Type: geometry_msgs/msg/Twist | Count: 809 | Serialization Format: cdr
+                   Topic: /dynamic_pose/info | Type: tf2_msgs/msg/TFMessage | Count: 8800 | Serialization Format: cdr
+                   Topic: /global_costmap/costmap | Type: nav_msgs/msg/OccupancyGrid | Count: 1 | Serialization Format: cdr
+                   Topic: /local_costmap/costmap | Type: nav_msgs/msg/OccupancyGrid | Count: 49 | Serialization Format: cdr
+                   Topic: /local_plan | Type: nav_msgs/msg/Path | Count: 393 | Serialization Format: cdr
+                   Topic: /navigate_to_pose/_action/status | Type: action_msgs/msg/GoalStatusArray | Count: 2 | Serialization Format: cdr
+                   Topic: /odom | Type: nav_msgs/msg/Odometry | Count: 3679 | Serialization Format: cdr
+                   Topic: /perception/detections | Type: std_msgs/msg/String | Count: 111 | Serialization Format: cdr
+                   Topic: /perception/front_range | Type: std_msgs/msg/Float32 | Count: 1253 | Serialization Format: cdr
+                   Topic: /plan | Type: nav_msgs/msg/Path | Count: 39 | Serialization Format: cdr
+                   Topic: /prediction/summary | Type: std_msgs/msg/String | Count: 0 | Serialization Format: cdr
+                   Topic: /safety/audit | Type: std_msgs/msg/String | Count: 1870 | Serialization Format: cdr
+                   Topic: /scan | Type: sensor_msgs/msg/LaserScan | Count: 1251 | Serialization Format: cdr
+                   Topic: /tf | Type: tf2_msgs/msg/TFMessage | Count: 7455 | Serialization Format: cdr
+                   Topic: /tf_static | Type: tf2_msgs/msg/TFMessage | Count: 1 | Serialization Format: cdr
+                   Topic: /vlm/assessment | Type: crip_interfaces/msg/SceneAssessment | Count: 0 | Serialization Format: cdr
+Service:           0
+Service information: 

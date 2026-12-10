@@ -1,0 +1,41 @@
+{
+  "first_estop_audit_receipt_ns": 1796937685651199121,
+  "first_recorded_true_request_receipt_ns": 1796937686212388016,
+  "request_recorded_after_first_audit": true,
+  "first_zero_after_last_pre_audit_motion_receipt_ns": 1796937685651155399,
+  "zero_receipt_minus_engagement_log_ms": 39.146445,
+  "exact_request_to_stop_latency_ms": null,
+  "moving_final_commands_in_2s_before_audit": 30,
+  "moving_odometry_samples_in_2s_before_audit": 45,
+  "estop_audit_count": 1325,
+  "hold_final_command_samples": 1320,
+  "hold_nonzero_final_commands": 0,
+  "zero_output_with_recent_nonzero_raw_samples": 542,
+  "hold_sample_span_s": 83.957251059,
+  "max_hold_command_gap_s": 0.087495909,
+  "settled_odometry_samples": 1924,
+  "settled_max_abs_odom_component": 0.0,
+  "settled_ground_truth_samples": 655,
+  "settled_max_planar_drift_m": 0.0,
+  "canceled_event_recorded": true,
+  "mission_failure_event_recorded": true,
+  "release_recorded": false,
+  "limitations": [
+    "Receipt timestamps, not actuator or publisher timestamps; log offset is an approximate cross-stream observation, not exact latency.",
+    "Initial E-stop request may be missed during discovery; later repeated true messages cannot establish onset.",
+    "Hold analysis excludes first 0.25 s; settled motion excludes first 1 s.",
+    "Recent raw/output association is not a causal per-message match.",
+    "Sampled simulation evidence only; recorder losses and gaps may hide events.",
+    "Velocity component tolerances: command 1e-6, odometry 0.01 (m/s or rad/s)."
+  ],
+  "sampled_hold_checks_passed": true,
+  "topic_counts": {
+    "/ground_truth/robot": 1001,
+    "/odom": 2898,
+    "/cmd_vel": 1969,
+    "/safety/audit": 1707,
+    "/brain/explanation": 8,
+    "/cmd_vel_raw": 1084,
+    "/safety/estop": 419
+  }
+}

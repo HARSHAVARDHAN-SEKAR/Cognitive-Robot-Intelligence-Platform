@@ -1,0 +1,28 @@
+{
+  "test": "stationary single-actor LiDAR foreground tracking",
+  "calibration_scans": 90,
+  "empty_holdout_scans": 39,
+  "empty_holdout_track_samples": 0,
+  "empty_holdout_false_detection_fraction": 0.0,
+  "actor_scans": 424,
+  "truth_matched_scans": 409,
+  "unmatched_truth_scans": 15,
+  "track_output_samples_with_truth": 406,
+  "track_output_fraction": 0.9926650366748166,
+  "within_0_5m_samples": 406,
+  "within_0_5m_fraction_all_evaluated_scans": 0.9926650366748166,
+  "mean_centroid_error_m": 0.17650406038337793,
+  "rmse_centroid_m": 0.19801962385102737,
+  "track_ids_created": 1,
+  "stationary_max_world_drift_m": 0.0,
+  "stationary_max_yaw_drift_rad": 0.0,
+  "truth_match_tolerance_s": 0.12,
+  "lidar_mount_x_m": 0.15,
+  "limitations": [
+    "Single scripted actor in a stationary known scene; no semantic person classification, no moving-platform compensation or multi-object tracking.",
+    "LiDAR return centroid compared to actor root, not anatomical center; occlusion and rendering latency not modeled.",
+    "Ground truth used only for scoring and stationary check; no truth used for foreground extraction or track association.",
+    "0.5 m is an experimental evaluation gate; samples are correlated, not independent trials.",
+    "No live navigation integration; no physical safety claim."
+  ]
+}

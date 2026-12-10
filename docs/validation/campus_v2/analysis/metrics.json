@@ -1,0 +1,40 @@
+{
+  "bag": "/recordings/campus_pedestrian_20261210_193324",
+  "mission_receipt_duration_s": 39.313809103,
+  "mission_end_event": "mission finished: success",
+  "odom_frames": [
+    "odom"
+  ],
+  "odom_samples_in_mission": 930,
+  "odom_sample_span_s": 39.244210571,
+  "odom_sampled_path_length_m": 7.544251134712928,
+  "max_abs_odom_linear_mps": 0.2599999999999936,
+  "max_abs_command_linear_mps": 0.26,
+  "minimum_reported_front_range_m": 0.8597874641418457,
+  "last_in_mission_amcl_to_goal_distance_m": 0.20383453701015553,
+  "last_in_mission_amcl_age_at_result_s": 0.583127227,
+  "decoded_topic_counts": {
+    "/amcl_pose": 28,
+    "/perception/front_range": 1253,
+    "/cmd_vel": 2504,
+    "/safety/audit": 1870,
+    "/dynamic_pose/info": 8800,
+    "/odom": 3679,
+    "/brain/explanation": 6,
+    "/brain/goal_pose": 1,
+    "/plan": 39,
+    "/local_plan": 393,
+    "/cmd_vel_nav": 394,
+    "/cmd_vel_raw": 809
+  },
+  "dynamic_child_frame_counts": {
+    "(empty)": 35200
+  },
+  "limitations": [
+    "Receipt times are not simulation timestamps.",
+    "Odometry path length is an estimate, not independent ground truth.",
+    "Front range is not identified pedestrian clearance.",
+    "Last AMCL sample may precede the actual final pose.",
+    "No inference of physical collision avoidance or human recognition."
+  ]
+}

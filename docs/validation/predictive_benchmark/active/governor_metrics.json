@@ -1,0 +1,23 @@
+{
+  "mode": "active",
+  "mission_end_event": "mission finished: success",
+  "risk_samples": 771,
+  "valid_risk_samples": 759,
+  "invalid_risk_samples": 12,
+  "reasons": {
+    "clear": 618,
+    "stale_or_future_pose": 12,
+    "proximity_slow": 58,
+    "proximity_hold": 83
+  },
+  "nonzero_candidate_samples": 770,
+  "reduced_moving_candidate_samples": 153,
+  "held_moving_candidate_samples": 95,
+  "proximity_reductions": 141,
+  "missing_or_invalid_reductions": 12,
+  "limitations": [
+    "Samples, not independent intervention events or continuous durations",
+    "Simulator ground truth; not sensor tracking or physical clearance",
+    "Receipt-time mission interval; no latency claim"
+  ]
+}

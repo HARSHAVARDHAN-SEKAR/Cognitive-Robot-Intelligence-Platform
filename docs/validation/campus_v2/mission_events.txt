@@ -1,0 +1,13 @@
+[llm_brain-20] [INFO] [1796931224.015468246] [llm_brain]: received mission: 'go to the charging station'
+[llm_brain-20] [INFO] [1796931224.087071129] [llm_brain]: plan accepted (1 tasks): Mock plan: navigate to the charging station
+[llm_brain-20] [INFO] [1796931224.088089753] [llm_brain]: [1/1] navigating to charging_station (5.20,5.20)
+[bt_navigator-13] [INFO] [1796931224.089456219] [bt_navigator]: Begin navigating from current location (-0.00, 0.00) to (5.20, 5.20)
+[llm_brain-20] [INFO] [1796931224.110505224] [llm_brain]: Nav2 goal accepted: bce7ff664d594ab3a9bb86a743810510
+[controller_server-9] [ERROR] [1796931238.916974032] [DWBLocalPlanner]: No valid trajectories out of 419! 
+[controller_server-9] [ERROR] [1796931238.917050912] [DWBLocalPlanner]: 1.00: BaseObstacle/Trajectory Hits Obstacle.
+[controller_server-9] [ERROR] [1796931238.917348514] [controller_server]: Could not find a legal trajectory: No valid trajectories out of 419! 
+[controller_server-9] [INFO] [1796931238.929968850] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-9] [INFO] [1796931263.356501623] [controller_server]: Reached the goal!
+[bt_navigator-13] [INFO] [1796931263.379850782] [bt_navigator]: Goal succeeded
+[llm_brain-20] [INFO] [1796931263.401198219] [llm_brain]: Nav2 result: SUCCEEDED goal_id=bce7ff664d594ab3a9bb86a743810510 error_code=0 error_msg=''
+[llm_brain-20] [INFO] [1796931263.401939702] [llm_brain]: mission finished: success

@@ -1,0 +1,7 @@
+receipt_time_ns,relative_wall_time_s,text
+1796931224015094837,-0.072452969,received mission: 'go to the charging station'
+1796931224087316245,-0.000231561,plan accepted (1 tasks): Mock plan: navigate to the charging station
+1796931224087547806,0.0,"[1/1] navigating to charging_station (5.20,5.20)"
+1796931224109747305,0.022199499,Nav2 goal accepted: bce7ff664d594ab3a9bb86a743810510
+1796931263398108694,39.310560888,Nav2 result: SUCCEEDED goal_id=bce7ff664d594ab3a9bb86a743810510 error_code=0 error_msg=''
+1796931263401356909,39.313809103,mission finished: success

@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "configured_timeout_sim_s": 0.5,
+  "first_zero_receipt_after_last_publish_wall_s": 0.6329586580395699,
+  "approximate_sim_clock_difference_s": 0.5130000000000052,
+  "pre_cut_moving_output_samples": 8,
+  "pre_cut_sampled_world_displacement_m": 0.21494994139621382,
+  "watchdog_audit_samples": 56,
+  "nonzero_outputs_after_first_zero": 0,
+  "settled_output_samples": 42,
+  "settled_output_span_wall_s": 2.4923120490275323,
+  "settled_odom_samples": 62,
+  "settled_max_abs_odom_component": 0.0,
+  "settled_world_pose_samples": 21,
+  "settled_max_planar_drift_m": 0.0,
+  "limitations": [
+    "Simulation only; nominal watchdog uses simulation clock.",
+    "Sim clock difference uses latest clock received locally at publication and output receipt; not exact input-to-actuator latency.",
+    "Physical braking and paused-clock behavior not validated; sampled motion only."
+  ],
+  "test": "isolated Gazebo robot motion watchdog",
+  "ros_domain_id": 78,
+  "last_publish": [
+    8.961311348015442,
+    222.087
+  ],
+  "drive_start": [
+    6.016404008027166,
+    219.783
+  ]
+}

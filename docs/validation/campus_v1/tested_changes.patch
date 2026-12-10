@@ -1,0 +1,113 @@
+diff --git a/src/crip_bringup/launch/mission.launch.py b/src/crip_bringup/launch/mission.launch.py
+index 443550a..07a9a08 100644
+--- a/src/crip_bringup/launch/mission.launch.py
++++ b/src/crip_bringup/launch/mission.launch.py
+@@ -30,7 +30,8 @@ def generate_launch_description():
+     sim = IncludeLaunchDescription(
+         PythonLaunchDescriptionSource(
+             os.path.join(bringup_pkg, 'launch', 'simulation.launch.py')),
+-        launch_arguments={'rviz': LaunchConfiguration('rviz')}.items(),
++        launch_arguments={'rviz': LaunchConfiguration('rviz'),
++                          'scenario': LaunchConfiguration('scenario')}.items(),
+     )
+ 
+     # Nav2 publishes velocity; remap it to /cmd_vel_raw so the safety
+@@ -43,6 +44,7 @@ def generate_launch_description():
+         launch_arguments={
+             'use_sim_time': 'true',
+             'autostart': 'true',
++            'scenario': LaunchConfiguration('scenario'),
+         }.items(),
+     )
+ 
+@@ -98,7 +100,8 @@ def generate_launch_description():
+ 
+     dashboard = Node(package='crip_dashboard', executable='dashboard',
+                      name='dashboard', output='screen',
+-                     parameters=[{'use_sim_time': True, 'port': 8088}])
++                     parameters=[{'use_sim_time': True, 'port': 8088,
++                                  'scenario': LaunchConfiguration('scenario')}])
+ 
+     explain = Node(package='crip_explain', executable='explain',
+                    name='explain', output='screen',
+@@ -109,6 +112,7 @@ def generate_launch_description():
+                  parameters=[{'use_sim_time': True, 'robot_id': 'robot_alpha'}])
+ 
+     return LaunchDescription([
++        DeclareLaunchArgument('scenario', default_value='arena', choices=['arena', 'campus']),
+         DeclareLaunchArgument('rviz', default_value='true'),
+         sim,
+         nav2,
+diff --git a/src/crip_bringup/launch/simulation.launch.py b/src/crip_bringup/launch/simulation.launch.py
+index 2565aef..2f2f2b3 100644
+--- a/src/crip_bringup/launch/simulation.launch.py
++++ b/src/crip_bringup/launch/simulation.launch.py
+@@ -27,7 +27,8 @@ def generate_launch_description():
+     bringup_pkg = get_package_share_directory('crip_bringup')
+ 
+     xacro_file = os.path.join(desc_pkg, 'urdf', 'crip_robot.urdf.xacro')
+-    world_file = os.path.join(bringup_pkg, 'worlds', 'crip_world.sdf')
++    scenario = LaunchConfiguration('scenario')
++    world_file = PathJoinSubstitution([bringup_pkg, 'worlds', PythonExpression(["'crip_campus.sdf' if '", scenario, "' == 'campus' else 'crip_world.sdf'"])])
+     bridge_cfg = os.path.join(bringup_pkg, 'config', 'gz_bridge.yaml')
+     rviz_cfg = os.path.join(bringup_pkg, 'rviz', 'crip.rviz')
+ 
+@@ -101,6 +102,7 @@ def generate_launch_description():
+     )
+ 
+     return LaunchDescription([
++        DeclareLaunchArgument('scenario', default_value='arena', choices=['arena', 'campus']),
+         DeclareLaunchArgument('rviz', default_value='true'),
+         DeclareLaunchArgument('headless', default_value='false'),
+         set_gz_resource,
+diff --git a/src/crip_dashboard/crip_dashboard/dashboard_node.py b/src/crip_dashboard/crip_dashboard/dashboard_node.py
+index 1a272f0..002a677 100644
+--- a/src/crip_dashboard/crip_dashboard/dashboard_node.py
++++ b/src/crip_dashboard/crip_dashboard/dashboard_node.py
+@@ -58,7 +58,14 @@ class DashboardNode(Node):
+         self.port = int(self.get_parameter('port').value)
+ 
+         self.state = DashboardState()
+-        self.state.set_obstacles(WORLD_OBSTACLES)
++        self.declare_parameter('scenario', 'arena')
++        obstacles = list(WORLD_OBSTACLES)
++        if self.get_parameter('scenario').value == 'campus':
++            obstacles.extend([
++                {'x': -3.5, 'y': 3.9, 'r': 1.2, 'shape': 'box'},
++                {'x': 0.0, 'y': -5.7, 'r': 1.2, 'shape': 'box'},
++            ])
++        self.state.set_obstacles(obstacles)
+ 
+         # health monitor (review improvement): topic activity = heartbeat
+         from crip_dashboard.health import HealthMonitor
+diff --git a/src/crip_navigation/launch/nav2.launch.py b/src/crip_navigation/launch/nav2.launch.py
+index 00067d9..21d1709 100644
+--- a/src/crip_navigation/launch/nav2.launch.py
++++ b/src/crip_navigation/launch/nav2.launch.py
+@@ -19,7 +19,7 @@ from ament_index_python.packages import get_package_share_directory
+ from launch import LaunchDescription
+ from launch.actions import DeclareLaunchArgument, GroupAction, IncludeLaunchDescription
+ from launch.launch_description_sources import PythonLaunchDescriptionSource
+-from launch.substitutions import LaunchConfiguration
++from launch.substitutions import LaunchConfiguration, PathJoinSubstitution, PythonExpression
+ from launch_ros.actions import Node, SetParameter
+ from launch_ros.descriptions import ParameterFile
+ from nav2_common.launch import RewrittenYaml
+@@ -30,7 +30,8 @@ def generate_launch_description():
+     nav2_bringup = get_package_share_directory('nav2_bringup')
+ 
+     params_file = os.path.join(nav_pkg, 'config', 'nav2_params.yaml')
+-    map_file = os.path.join(nav_pkg, 'maps', 'crip_map.yaml')
++    scenario = LaunchConfiguration('scenario')
++    map_file = PathJoinSubstitution([nav_pkg, 'maps', PythonExpression(["'crip_campus.yaml' if '", scenario, "' == 'campus' else 'crip_map.yaml'"])])
+ 
+     use_sim_time = LaunchConfiguration('use_sim_time')
+     autostart = LaunchConfiguration('autostart')
+@@ -154,6 +155,7 @@ def generate_launch_description():
+     ])
+ 
+     return LaunchDescription([
++        DeclareLaunchArgument('scenario', default_value='arena', choices=['arena', 'campus']),
+         DeclareLaunchArgument('use_sim_time', default_value='true'),
+         DeclareLaunchArgument('autostart', default_value='true'),
+         DeclareLaunchArgument('log_level', default_value='info'),
