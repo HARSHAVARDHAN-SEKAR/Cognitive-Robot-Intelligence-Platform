@@ -73,7 +73,8 @@ class DashboardNode(Node):
 
         self.create_subscription(Odometry, 'odom', self.on_odom,
                                  qos_profile_sensor_data)
-        self.create_subscription(PoseStamped, 'goal_pose', self.on_goal, 10)
+        # Brain's visualization topic is distinct from Nav2's goal input.
+        self.create_subscription(PoseStamped, 'brain/goal_pose', self.on_goal, 10)
         self.create_subscription(String, 'brain/explanation', self.on_brain, 10)
         self.create_subscription(String, 'prediction/summary', self.on_pred, 10)
         self.create_subscription(String, 'vlm/assessment', self.on_vlm_str, 10)
@@ -207,9 +208,26 @@ class DashboardNode(Node):
                 node.state.add_event('operator', f'mission (no brain): {text}')
                 return {"ok": False, "error": "brain service unavailable"}
             req = PlanMission.Request(mission=text)
+            import asyncio
+            import time
             fut = node.cli_brain.call_async(req)
-            node.state.add_event('operator', f'mission: {text}')
-            return {"ok": True, "submitted": text}
+            node.state.add_event('operator', f'mission submitted: {text}')
+            deadline = time.monotonic() + 90.0
+            while not fut.done() and time.monotonic() < deadline:
+                await asyncio.sleep(0.05)
+            if not fut.done():
+                return {"ok": False, "error": "plan response timed out; check mission status before retrying"}
+            try:
+                result = fut.result()
+            except Exception as exc:
+                return {"ok": False, "error": str(exc)}
+            if result is None or not result.accepted:
+                reason = result.rejection_reason if result else "no plan response"
+                node.state.add_event('operator', f'mission rejected: {reason}')
+                return {"ok": False, "error": reason}
+            node.state.add_event('operator', f'plan accepted: {result.summary}')
+            return {"ok": True, "submitted": text, "accepted": True,
+                    "summary": result.summary}
 
         def serve():
             uvicorn.run(app, host='0.0.0.0', port=self.port, log_level='warning')

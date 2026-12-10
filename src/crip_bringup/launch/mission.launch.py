@@ -46,9 +46,20 @@ def generate_launch_description():
         }.items(),
     )
 
-    supervisor = Node(package='crip_safety', executable='safety_supervisor',
-                      name='safety_supervisor', output='screen',
-                      parameters=[{'use_sim_time': True}])
+    # Safety boundary matches the 16 x 16 m simulation arena.
+    # Inner wall face: 7.9 m; effective geofence: 7.5 m.
+    supervisor = Node(
+        package='crip_safety',
+        executable='safety_supervisor',
+        name='safety_supervisor',
+        output='screen',
+        parameters=[{
+            'use_sim_time': True,
+            'arena_half': 7.9,
+            'max_v': 0.26,
+            'stop_distance': 0.35,
+        }],
+    )
 
     perception = Node(package='crip_perception', executable='obstacle_monitor',
                       output='screen',

@@ -11,23 +11,22 @@ Pipeline:
         -> ordered task execution
         -> goals handed to the safety-supervised controller
 
-Grounding is the key safety/quality step: every navigate_to / report /
-search_for target_label is resolved against the world model via the
-have_i_seen and query_entities services. A mission that references something
-the robot has never seen is REJECTED with a reason rather than executed on a
-guessed location.
+Navigation labels are grounded through the world model. Missing or unknown
+navigation targets are rejected. Search/exploration is not implemented here.
+Report tasks request a scene assessment from the configured VLM backend.
 
 Interfaces:
     service  ~/plan_mission   (crip_interfaces/PlanMission)  -- plan + execute
     publish  /brain/explanation (std_msgs/String)            -- shared with M1 brain
-    publish  /goal_pose       (geometry_msgs/PoseStamped)    -- current nav goal
+    publish  /brain/goal_pose (geometry_msgs/PoseStamped)    -- visualization only
     action   navigate_to_pose (nav2_msgs/NavigateToPose)     -- M5 closed-loop drive
 
 Navigation (M5): navigate_to tasks are sent to Nav2's NavigateToPose action
-and the executor waits for the real result. If Nav2 is not running, it falls
-back to publishing /goal_pose so lighter launch configurations still work.
+and the executor waits for the real result. Without an available action server,
+navigation fails rather than reporting unverified success.
 """
 import json
+import math
 import threading
 import time
 
@@ -79,20 +78,21 @@ class LLMBrainNode(Node):
         self.cli_recall = self.create_client(
             RecallExperience, '/memory/recall_experience', callback_group=self.cbg)
 
-        # Nav2 action client (M5). If nav2_msgs isn't installed or the action
-        # server never comes up, navigate_to falls back to publishing a goal.
+        # Nav2 action client is the sole navigation dispatch path.
         self._nav_client = (ActionClient(self, NavigateToPose, 'navigate_to_pose')
                             if _HAVE_NAV2 else None)
         self.declare_parameter('nav_timeout', 120.0)
+
+        self._exec_lock = threading.Lock()
 
         self.plan_srv = self.create_service(
             PlanMission, '~/plan_mission', self.handle_plan_mission,
             callback_group=self.cbg)
 
         self.exp_pub = self.create_publisher(String, 'brain/explanation', 10)
-        self.goal_pub = self.create_publisher(PoseStamped, 'goal_pose', 10)
+        self.goal_pub = self.create_publisher(
+            PoseStamped, 'brain/goal_pose', 10)
 
-        self._exec_lock = threading.Lock()
         self.get_logger().info('llm_brain node ready')
 
     # ---- world-model helpers ----
@@ -123,8 +123,8 @@ class LLMBrainNode(Node):
         return None
 
     def _wait(self, future, timeout):
-        end = time.time() + timeout
-        while rclpy.ok() and not future.done() and time.time() < end:
+        end = time.monotonic() + timeout
+        while rclpy.ok() and not future.done() and time.monotonic() < end:
             time.sleep(0.02)
         return future.done()
 
@@ -133,62 +133,87 @@ class LLMBrainNode(Node):
         self.get_logger().info(text)
 
     # ---- main service ----
+    def _reject(self, resp, reason):
+        resp.accepted = False
+        resp.rejection_reason = reason
+        self._explain(reason)
+        return resp
+
     def handle_plan_mission(self, req, resp):
         mission = req.mission.strip()
-        self._explain(f"received mission: {mission!r}")
+        if not mission:
+            return self._reject(resp, "empty mission")
+        # Reserve the executor before planning so two concurrent requests
+        # cannot both receive an accepted response.
+        if not self._exec_lock.acquire(blocking=False):
+            return self._reject(resp, "busy executing or planning a mission")
 
-        # Recall similar past experiences (best-effort, non-blocking on failure).
-        self._recall_similar(mission)
-
-        known = self._known_labels()
+        worker_started = False
         try:
+            self._explain(f"received mission: {mission!r}")
+            # Memory is advisory; its failure must not block planning.
+            try:
+                self._recall_similar(mission)
+            except Exception as exc:
+                self.get_logger().warning(f"memory recall failed: {exc}")
+
+            known = self._known_labels()
             plan = self.planner.plan(mission, known)
-        except PlannerError as exc:
-            resp.accepted = False
-            resp.rejection_reason = f"planning failed: {exc}"
-            self._explain(resp.rejection_reason)
+            if not plan.tasks:
+                return self._reject(resp, "plan contains no tasks")
+
+            grounded_tasks = []
+            for t in plan.tasks:
+                if t.action not in ("navigate_to", "wait", "report"):
+                    return self._reject(resp, f"unsupported task: {t.action}")
+                duration = float(t.duration)
+                if not math.isfinite(duration) or duration < 0.0:
+                    return self._reject(resp, "invalid task duration")
+                msg = Task(action=t.action, target_label=t.target_label,
+                           duration=duration, note=t.note)
+                if t.action == "navigate_to":
+                    pt = self._resolve(t.target_label)
+                    if pt is None:
+                        return self._reject(
+                            resp, f"cannot ground '{t.target_label}': not in "
+                            f"world model. Known: {known or '(none)'}")
+                    if not all(math.isfinite(v) for v in (pt.x, pt.y, pt.z)):
+                        return self._reject(resp, "invalid navigation coordinates")
+                    msg.target_point = Point(x=pt.x, y=pt.y, z=pt.z)
+                elif t.action == "wait" and duration > 30.0:
+                    return self._reject(resp, "wait duration exceeds 30 seconds")
+                grounded_tasks.append(msg)
+
+            resp.accepted = True
+            resp.tasks = grounded_tasks
+            resp.summary = plan.summary
+            self._explain(f"plan accepted ({len(grounded_tasks)} tasks): {plan.summary}")
+            # The worker owns the lock once started. Acceptance is not success.
+            threading.Thread(target=self._execute,
+                             args=(grounded_tasks, mission), daemon=True).start()
+            worker_started = True
             return resp
-
-        # Ground every task that references a label.
-        grounded_tasks = []
-        for t in plan.tasks:
-            msg = Task(action=t.action, target_label=t.target_label,
-                       duration=float(t.duration), note=t.note)
-            if t.action in ("navigate_to",) and t.target_label:
-                pt = self._resolve(t.target_label)
-                if pt is None:
-                    resp.accepted = False
-                    resp.rejection_reason = (
-                        f"cannot ground '{t.target_label}': not in world "
-                        f"model. Known: {known or '(none)'}")
-                    self._explain(resp.rejection_reason)
-                    return resp
-                msg.target_point = Point(x=pt.x, y=pt.y, z=pt.z)
-            grounded_tasks.append(msg)
-
-        resp.accepted = True
-        resp.tasks = grounded_tasks
-        resp.summary = plan.summary
-        self._explain(f"plan accepted ({len(grounded_tasks)} tasks): {plan.summary}")
-
-        # Execute asynchronously so the service returns the plan immediately.
-        threading.Thread(target=self._execute, args=(grounded_tasks, mission),
-                         daemon=True).start()
-        return resp
+        except PlannerError as exc:
+            return self._reject(resp, f"planning failed: {exc}")
+        except Exception as exc:
+            return self._reject(resp, f"mission preparation failed: {exc}")
+        finally:
+            if not worker_started:
+                self._exec_lock.release()
 
     def _vlm_report(self, subject, timeout=10.0):
         """Ask the VLM what it currently sees; fall back gracefully."""
         if not self.cli_vlm.wait_for_service(timeout_sec=2.0):
-            return "VLM unavailable; no visual report"
+            return False, "VLM unavailable; no visual report"
         q = f"Describe the {subject}" if subject else ""
         fut = self.cli_vlm.call_async(AnalyzeScene.Request(question=q))
         if not self._wait(fut, timeout):
-            return "VLM did not respond in time"
+            return False, "VLM did not respond in time"
         res = fut.result()
         if not res or not res.ok:
-            return f"VLM error: {res.error if res else 'no response'}"
+            return False, f"VLM error: {res.error if res else 'no response'}"
         a = res.assessment
-        return (f"{a.caption} (risk={a.risk_level}; {a.recommendation})"
+        return True, (f"{a.caption} (risk={a.risk_level}; {a.recommendation})"
                 if a.recommendation else a.caption)
 
     # ---- memory (M8) ----
@@ -218,80 +243,108 @@ class LLMBrainNode(Node):
         self._wait(fut, timeout)
 
     # ---- navigation (M5) ----
-    def _navigate_to(self, point, settle=1.0):
-        """Drive to a map-frame point via Nav2's NavigateToPose action.
-
-        Returns True on success. Falls back to publishing /goal_pose (and
-        reporting success optimistically) if the Nav2 action server is not
-        available, so lighter launch configs still run."""
+    def _navigate_to(self, point):
+        """Return True only after a successful Nav2 action result."""
         goal = PoseStamped()
         goal.header.frame_id = "map"
         goal.header.stamp = self.get_clock().now().to_msg()
         goal.pose.position = point
         goal.pose.orientation.w = 1.0
-        # Always publish the goal for visualization/debug.
+        # Visualization only. Do not publish to Nav2's /goal_pose input.
         self.goal_pub.publish(goal)
 
         timeout = float(self.get_parameter('nav_timeout').value)
-
         if self._nav_client is None or not self._nav_client.wait_for_server(
                 timeout_sec=3.0):
-            self._explain("Nav2 action server unavailable; publishing goal "
-                          "only (no closed-loop drive)")
-            time.sleep(settle)
-            return True  # optimistic: keeps non-Nav2 launches functional
+            self._explain("Nav2 action server unavailable; navigation failed")
+            return False
 
         nav_goal = NavigateToPose.Goal()
         nav_goal.pose = goal
         send_future = self._nav_client.send_goal_async(nav_goal)
         if not self._wait(send_future, 10.0):
-            self._explain("Nav2 did not accept the goal in time")
+            # If a goal is accepted after this timeout, request cancellation.
+            def cancel_late_goal(future):
+                try:
+                    late_handle = future.result()
+                    if late_handle and late_handle.accepted:
+                        late_handle.cancel_goal_async()
+                except Exception as exc:
+                    self.get_logger().warning(f"late goal cancellation failed: {exc}")
+            send_future.add_done_callback(cancel_late_goal)
+            self._explain("Nav2 goal acceptance timed out; cancellation requested if accepted later")
             return False
         handle = send_future.result()
         if not handle or not handle.accepted:
             self._explain("Nav2 rejected the goal")
             return False
 
+        goal_id = bytes(handle.goal_id.uuid).hex()
+        self._explain(f"Nav2 goal accepted: {goal_id}")
         result_future = handle.get_result_async()
         if not self._wait(result_future, timeout):
-            self._explain("Nav2 navigation timed out; cancelling")
-            handle.cancel_goal_async()
+            self._explain("Nav2 navigation timed out; requesting cancellation")
+            cancel_future = handle.cancel_goal_async()
+            if not self._wait(cancel_future, 5.0):
+                self._explain("Nav2 cancellation response not received")
+            elif not cancel_future.result().goals_canceling:
+                self._explain("Nav2 cancellation not confirmed")
+            # A cancellation response is not a terminal action result.
+            if not self._wait(result_future, 5.0):
+                self._explain("Nav2 terminal result not received; verify robot state")
             return False
-        # status 4 == SUCCEEDED in action_msgs/GoalStatus
-        status = result_future.result().status if result_future.result() else 0
-        return status == 4
+
+        result = result_future.result()
+        if result is None:
+            self._explain("Nav2 returned no result")
+            return False
+        status = result.status
+        error_code = getattr(result.result, "error_code", 0)
+        error_msg = getattr(result.result, "error_msg", "")
+        # action_msgs/GoalStatus: 4=SUCCEEDED, 5=CANCELED, 6=ABORTED.
+        name = {4: "SUCCEEDED", 5: "CANCELED", 6: "ABORTED"}.get(status, str(status))
+        self._explain(f"Nav2 result: {name} goal_id={goal_id} "
+                      f"error_code={error_code} error_msg={error_msg!r}")
+        return status == 4 and error_code == 0
 
     # ---- execution ----
     def _execute(self, tasks, mission=""):
-        if not self._exec_lock.acquire(blocking=False):
-            self._explain("busy executing a previous mission; ignoring new one")
-            return
-        outcome = "success"
+        # handle_plan_mission reserved the lock before starting this worker.
+        outcome = "failure"
         try:
             for i, t in enumerate(tasks, 1):
                 if t.action == "navigate_to":
                     self._explain(
                         f"[{i}/{len(tasks)}] navigating to {t.target_label} "
                         f"({t.target_point.x:.2f},{t.target_point.y:.2f})")
-                    ok = self._navigate_to(t.target_point)
-                    if not ok:
+                    if not self._navigate_to(t.target_point):
                         self._explain(
                             f"navigation to {t.target_label} did not succeed; "
-                            f"aborting remaining tasks")
-                        outcome = "failure"
+                            "aborting remaining tasks")
                         break
                 elif t.action == "wait":
                     self._explain(f"[{i}/{len(tasks)}] waiting {t.duration:.1f}s")
-                    time.sleep(min(t.duration, 30.0))
+                    time.sleep(t.duration)
                 elif t.action == "report":
-                    desc = self._vlm_report(t.target_label)
+                    ok, desc = self._vlm_report(t.target_label)
                     self._explain(f"[{i}/{len(tasks)}] report: {desc}")
-                elif t.action == "search_for":
-                    self._explain(f"[{i}/{len(tasks)}] searching: {t.note}")
-            self._explain("mission complete")
-            self._record_experience(mission, outcome, tasks)
+                    if not ok:
+                        break
+                else:
+                    self._explain(f"unsupported task: {t.action}")
+                    break
+            else:
+                outcome = "success"
+        except Exception as exc:
+            self._explain(f"mission execution failed: {exc}")
         finally:
-            self._exec_lock.release()
+            try:
+                self._explain(f"mission finished: {outcome}")
+                self._record_experience(mission, outcome, tasks)
+            except Exception as exc:
+                self.get_logger().warning(f"mission outcome logging failed: {exc}")
+            finally:
+                self._exec_lock.release()
 
 
 def main(args=None):
