@@ -27,7 +27,8 @@ def generate_launch_description():
     bringup_pkg = get_package_share_directory('crip_bringup')
 
     xacro_file = os.path.join(desc_pkg, 'urdf', 'crip_robot.urdf.xacro')
-    world_file = os.path.join(bringup_pkg, 'worlds', 'crip_world.sdf')
+    scenario = LaunchConfiguration('scenario')
+    world_file = PathJoinSubstitution([bringup_pkg, 'worlds', PythonExpression(["'crip_campus.sdf' if '", scenario, "' == 'campus' else 'crip_world.sdf'"])])
     bridge_cfg = os.path.join(bringup_pkg, 'config', 'gz_bridge.yaml')
     rviz_cfg = os.path.join(bringup_pkg, 'rviz', 'crip.rviz')
 
@@ -101,6 +102,7 @@ def generate_launch_description():
     )
 
     return LaunchDescription([
+        DeclareLaunchArgument('scenario', default_value='arena', choices=['arena', 'campus']),
         DeclareLaunchArgument('rviz', default_value='true'),
         DeclareLaunchArgument('headless', default_value='false'),
         set_gz_resource,

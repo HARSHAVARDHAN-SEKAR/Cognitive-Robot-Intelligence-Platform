@@ -30,7 +30,8 @@ def generate_launch_description():
     sim = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(
             os.path.join(bringup_pkg, 'launch', 'simulation.launch.py')),
-        launch_arguments={'rviz': LaunchConfiguration('rviz')}.items(),
+        launch_arguments={'rviz': LaunchConfiguration('rviz'),
+                          'scenario': LaunchConfiguration('scenario')}.items(),
     )
 
     # Nav2 publishes velocity; remap it to /cmd_vel_raw so the safety
@@ -43,6 +44,7 @@ def generate_launch_description():
         launch_arguments={
             'use_sim_time': 'true',
             'autostart': 'true',
+            'scenario': LaunchConfiguration('scenario'),
         }.items(),
     )
 
@@ -98,7 +100,8 @@ def generate_launch_description():
 
     dashboard = Node(package='crip_dashboard', executable='dashboard',
                      name='dashboard', output='screen',
-                     parameters=[{'use_sim_time': True, 'port': 8088}])
+                     parameters=[{'use_sim_time': True, 'port': 8088,
+                                  'scenario': LaunchConfiguration('scenario')}])
 
     explain = Node(package='crip_explain', executable='explain',
                    name='explain', output='screen',
@@ -109,6 +112,7 @@ def generate_launch_description():
                  parameters=[{'use_sim_time': True, 'robot_id': 'robot_alpha'}])
 
     return LaunchDescription([
+        DeclareLaunchArgument('scenario', default_value='arena', choices=['arena', 'campus']),
         DeclareLaunchArgument('rviz', default_value='true'),
         sim,
         nav2,

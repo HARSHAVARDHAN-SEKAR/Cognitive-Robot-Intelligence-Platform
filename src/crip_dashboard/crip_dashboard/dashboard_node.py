@@ -58,7 +58,14 @@ class DashboardNode(Node):
         self.port = int(self.get_parameter('port').value)
 
         self.state = DashboardState()
-        self.state.set_obstacles(WORLD_OBSTACLES)
+        self.declare_parameter('scenario', 'arena')
+        obstacles = list(WORLD_OBSTACLES)
+        if self.get_parameter('scenario').value == 'campus':
+            obstacles.extend([
+                {'x': -3.5, 'y': 3.9, 'r': 1.2, 'shape': 'box'},
+                {'x': 0.0, 'y': -5.7, 'r': 1.2, 'shape': 'box'},
+            ])
+        self.state.set_obstacles(obstacles)
 
         # health monitor (review improvement): topic activity = heartbeat
         from crip_dashboard.health import HealthMonitor

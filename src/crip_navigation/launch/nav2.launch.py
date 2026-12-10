@@ -19,7 +19,7 @@ from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, GroupAction, IncludeLaunchDescription
 from launch.launch_description_sources import PythonLaunchDescriptionSource
-from launch.substitutions import LaunchConfiguration
+from launch.substitutions import LaunchConfiguration, PathJoinSubstitution, PythonExpression
 from launch_ros.actions import Node, SetParameter
 from launch_ros.descriptions import ParameterFile
 from nav2_common.launch import RewrittenYaml
@@ -30,7 +30,8 @@ def generate_launch_description():
     nav2_bringup = get_package_share_directory('nav2_bringup')
 
     params_file = os.path.join(nav_pkg, 'config', 'nav2_params.yaml')
-    map_file = os.path.join(nav_pkg, 'maps', 'crip_map.yaml')
+    scenario = LaunchConfiguration('scenario')
+    map_file = PathJoinSubstitution([nav_pkg, 'maps', PythonExpression(["'crip_campus.yaml' if '", scenario, "' == 'campus' else 'crip_map.yaml'"])])
 
     use_sim_time = LaunchConfiguration('use_sim_time')
     autostart = LaunchConfiguration('autostart')
@@ -154,6 +155,7 @@ def generate_launch_description():
     ])
 
     return LaunchDescription([
+        DeclareLaunchArgument('scenario', default_value='arena', choices=['arena', 'campus']),
         DeclareLaunchArgument('use_sim_time', default_value='true'),
         DeclareLaunchArgument('autostart', default_value='true'),
         DeclareLaunchArgument('log_level', default_value='info'),
