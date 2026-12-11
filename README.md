@@ -7,7 +7,7 @@ A simulation-first mobile-robot autonomy research workspace integrating grounded
 
 ## Demonstration
 
-[**Watch the edited two-minute demonstration (MP4)**](docs/demo/CRIP_Final_Demonstration.mp4) · [Experimental figures](#experimental-figures) · [Validation evidence](docs/validation/README.md)
+[**Watch the edited two-minute demonstration (MP4)**](docs/demo/CRIP_Final_Demonstration.mp4) · [Experimental figures](#experimental-figures) · [Validation evidence](docs/validation/README.md) · [Technical report (PDF)](docs/TECHNICAL_REPORT.pdf) · [Technical report (HTML)](docs/TECHNICAL_REPORT.html)
 
 The demonstration shows the campus simulation, obstacle navigation, RViz and operator dashboard, a walking actor, shadow-mode risk estimates, automatic mission cancellation, and measured-result cards. It combines two recorded sessions; it is not a single uninterrupted experiment. Results cards refer to the earlier validation runs, not new measurements extracted from the video. The MP4 has no audio track.
 
@@ -163,14 +163,11 @@ Prerequisites: Linux with Docker Engine and Compose, X11-compatible display for 
 
 ### 1. Clone and build
 
-Use the branch containing the final validation evidence until it is merged into `main`. With Docker Engine, Compose v2 and `xhost` available:
+The final validation source and evidence are merged into `main`. With Docker Engine, Compose v2 and `xhost` available:
 
 ```bash
 git clone https://github.com/HARSHAVARDHAN-SEKAR/Cognitive-Robot-Intelligence-Platform.git
 cd Cognitive-Robot-Intelligence-Platform
-# Before release only: switch to the branch containing final validation.
-# After merge into main, omit this command.
-git switch feature/final-autonomy-validation
 ```
 
 ```bash
@@ -285,6 +282,8 @@ The `scripts/test_watchdog_runtime.py` and `scripts/test_watchdog_sim_motion.py`
 | `src/crip_dashboard`, `src/crip_explain` | Operator and explanation interfaces |
 | `scripts/` | Reproducible experiments, offline analyzers and plotting |
 | `docs/validation/` | Experiment evidence and limitations |
+| `docs/TECHNICAL_REPORT.pdf` / `.html` | Revised technical report, December 2026 |
+| `docs/demo/` | Edited simulation demonstration video |
 
 ## Verification boundaries and future work
 
